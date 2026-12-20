@@ -209,7 +209,7 @@ button.mini.armed { background: var(--bad-bg); color: var(--bad); border-color: 
 .notice { background: var(--warn-bg); color: var(--warn); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; margin: 0; }
 .empty { color: var(--ink-2); margin: 0; }
 .cheer { font: 400 18px/1.35 var(--display); margin: 0; color: var(--accent); }
-@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.two { grid-template-columns: minmax(0, 1fr); }
 
 footer { font-size: 13px; color: var(--ink-2); }
 footer p { margin: 0 0 6px; max-width: 90ch; }
@@ -223,27 +223,14 @@ footer p:last-child { margin-bottom: 0; }
 .pick-btn.quiet { background: var(--panel); color: var(--accent); border-color: var(--accent-line); }
 .pick-input:focus-visible + .pick-btn { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* 넓은 화면: 입력을 옆에 두고 결과와 기록을 넓게 보여 준다 */
-@media (min-width: 1100px) {
-  .wrap { max-width: 1240px; padding-block: 40px 56px; gap: 24px; }
-  .view { gap: 24px; }
-  [data-view="home"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-view="home"] > .grid, [data-view="home"] > #diagnosis { grid-column: 1 / -1; }
-  [data-view="home"] > .intro { width: auto; max-width: none; }
-  .grid { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; }
-  .results { gap: 24px; }
-  .panel { padding: 24px; }
-  .diag { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; }
-  .gallery { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-  #diag-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  [data-view="about"] { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  [data-view="about"] > section:last-child { grid-column: 1 / -1; }
+/* 마우스를 쓰는 기기: 메뉴에 올리면 살짝 표시한다 */
+@media (hover: hover) {
   .tabs button { cursor: pointer; }
   .tabs button:not([aria-current="page"]):hover { background: var(--accent-soft); }
 }
 
-/* 손가락으로 쓰는 기기: 누르는 곳을 키우고 카메라 버튼을 보여 준다 */
-@media (max-width: 760px), (pointer: coarse) {
+/* 누르는 곳을 키우고 카메라·앨범 버튼을 보여 준다. 휴대폰과 컴퓨터가 같다 */
+@media all {
   html { -webkit-tap-highlight-color: transparent; }
   button, .seg label, .pick-btn, summary { touch-action: manipulation; }
   button { min-height: 44px; }
@@ -252,12 +239,17 @@ footer p:last-child { margin-bottom: 0; }
   input[type=range] { height: 32px; }
   input[type=text], input[type=password] { font-size: 16px !important; }
   .pick-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; position: relative; }
+}
+/* 손가락으로 쓰는 기기: 끌어다 놓을 수 없으니 빈 사진 칸을 숨긴다 */
+@media (max-width: 760px), (pointer: coarse) {
   .drop { min-height: 0; padding: 8px; }
   .drop:has(img[hidden]) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* 휴대폰: 메뉴를 제목 아래 맨 위에 붙이고 한 줄로 쌓는다 */
-@media (max-width: 760px) {
+/* 모든 화면이 같은 배치: 메뉴는 제목 아래 맨 위에 붙고, 카드는 한 줄로 쌓는다.
+   넓은 화면에서는 같은 모습을 가운데에 놓는다. */
+@media all {
+  .wrap { max-width: 680px; }
   html { scroll-padding-top: 84px; }
   .wrap { padding-block: 16px calc(32px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
   header { display: contents; } /* 메뉴가 페이지 전체에서 위에 붙어 있도록 header 상자를 없앤다 */
@@ -353,7 +345,7 @@ footer p:last-child { margin-bottom: 0; }
   <p class="intro lead">텀블러는 만들 때 일회용컵보다 탄소를 훨씬 많이 배출합니다. 내 사용 습관으로 그 탄소를 회수했는지 계산합니다. 처음 보이는 값은 예시이니 내 습관으로 바꿔 보세요.</p>
   <p class="intro">입력한 값과 올린 사진은 이 기기의 브라우저에만 저장되며 어디에도 전송되지 않습니다.</p>
   <div class="grid">
-    <details class="habit" id="habit" open>
+    <details class="habit" id="habit">
     <summary class="panel"><span class="habit-title">내 습관 입력·바꾸기</span><span class="hint" id="habit-text"></span></summary>
     <form class="panel" id="form">
       <fieldset><legend>텀블러 소재</legend><div class="seg" id="material"></div></fieldset>
@@ -2165,12 +2157,8 @@ $("form").addEventListener("submit", (e) => e.preventDefault());
 $("chart").addEventListener("pointermove", hoverChart);
 $("chart").addEventListener("pointerdown", hoverChart);
 $("chart").addEventListener("pointerleave", leaveChart);
-// 휴대폰에서는 결과가 먼저 보이도록 입력을 접고, 넓은 화면에서는 항상 펼친다.
-const narrowScreen = window.matchMedia("(max-width: 760px)");
-function syncHabit() {
-  $("habit").open = !narrowScreen.matches;
-}
-narrowScreen.addEventListener?.("change", syncHabit);
+// 습관 입력은 휴대폰과 컴퓨터 모두 결과가 먼저 보이도록 접어 두고 눌러서 펼친다.
+function syncHabit() {}
 let chartTimer = null;
 window.addEventListener("resize", () => {
   clearTimeout(chartTimer);
