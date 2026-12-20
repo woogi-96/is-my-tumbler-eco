@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.png" alt="내 텀블러는 친환경일까? 앱 화면: 탄소미 안내, 홈 대시보드, 텀블러기록 달력, 텀블러 진단">
+  <img src="assets/cover-tansomi.png" alt="내 텀블러는 친환경일까? 앱 화면: 탄소미 안내, 홈 대시보드, 텀블러기록 달력, 텀블러 진단">
 </p>
 
 # 내 텀블러는 친환경일까?
@@ -223,7 +223,7 @@
 ├── icon-512.png            # 앱 아이콘 (512×512, 안드로이드 둥근 아이콘 겸용)
 ├── vercel.json             # Vercel 보안 헤더와 캐시 설정
 ├── assets/
-│   ├── cover.png           # README 표지
+│   ├── cover-tansomi.png   # README 표지
 │   └── screens/*.jpg       # README 화면 사진
 └── README.md
 ```
