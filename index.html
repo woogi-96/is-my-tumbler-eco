@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>내 텀블러는 친환경일까?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#f6f1e4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141a15" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f1e4">
+<meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-title" content="내 텀블러">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icon-192.png">
@@ -26,30 +26,9 @@
   --title: #2f6b3a; --title-2: #4f8f3a; --title-3: #e0902a;
   --cup: #7fcf8a; --cup-dark: #4da35c; --cup-lid: #2f6b3a; --cup-face: #16301d; --cup-cheek: #ff9d9d; --leaf: #58b947;
   --radius: 22px; --radius-sm: 14px;
+  color-scheme: only light; /* 기기가 다크 모드여도 베이지·초록 색을 그대로 쓴다 */
   --display: "Jua", "IBM Plex Sans KR", system-ui, sans-serif;
   --body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141a15; --well: #1c241d; --panel: #1f2820; --ink: #edf2e6; --ink-2: #c3ccbb; --muted: #9aa594;
-    --line: #334033; --accent: #8fd19a; --accent-soft: #2a3d2c; --accent-line: #4f7a52; --on-accent: #10200f; --track: #2a332a; --band: #3e5f42;
-    --good: #7fd08a; --warn: #e5b357; --bad: #f08481;
-    --good-bg: #1d3a21; --warn-bg: #3d3014; --bad-bg: #472020;
-    --deco: rgba(120, 190, 120, 0.08); --shadow: rgba(0, 0, 0, 0.3);
-    --title: #b9f08a; --title-2: #8fe07f; --title-3: #ffd166;
-    --cup: #6cc47a; --cup-dark: #3f8f4e; --cup-lid: #d7efd6; --cup-face: #0d2214; --cup-cheek: #ff9d9d; --leaf: #8fe07f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141a15; --well: #1c241d; --panel: #1f2820; --ink: #edf2e6; --ink-2: #c3ccbb; --muted: #9aa594;
-  --line: #334033; --accent: #8fd19a; --accent-soft: #2a3d2c; --accent-line: #4f7a52; --on-accent: #10200f; --track: #2a332a; --band: #3e5f42;
-  --good: #7fd08a; --warn: #e5b357; --bad: #f08481;
-  --good-bg: #1d3a21; --warn-bg: #3d3014; --bad-bg: #472020;
-  --deco: rgba(120, 190, 120, 0.08); --shadow: rgba(0, 0, 0, 0.3);
-  --title: #b9f08a; --title-2: #8fe07f; --title-3: #ffd166;
-  --cup: #6cc47a; --cup-dark: #3f8f4e; --cup-lid: #d7efd6; --cup-face: #0d2214; --cup-cheek: #ff9d9d; --leaf: #8fe07f;
-  color-scheme: dark;
 }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
