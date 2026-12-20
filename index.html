@@ -40,7 +40,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 header { min-width: 0; }
 .hero { display: flex; align-items: center; gap: clamp(8px, 2vw, 18px); margin-bottom: 10px; }
-.mascot { width: clamp(72px, 13vw, 118px); height: auto; flex: none; transform-origin: 50% 100%; animation: bob 3.2s ease-in-out infinite; }
+.mascot { width: clamp(64px, 12vw, 96px); height: auto; flex: none; transform-origin: 50% 100%; animation: bob 3.2s ease-in-out infinite; }
 header h1 { font: 400 clamp(34px, 7vw, 64px)/1.2 var(--display); margin: 0; min-width: 0; color: var(--title); }
 .word { display: inline-block; white-space: nowrap; margin-right: 0.22em; }
 .syl { display: inline-block; animation: pop 0.5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i) * 45ms); }
@@ -157,7 +157,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .calendar .dow { aspect-ratio: auto; background: none; padding: 2px 0; font-weight: 600; }
 .calendar .blank { background: none; }
 .calendar .later { opacity: 0.5; }
-.calendar .on { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.calendar .on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.calendar .on svg { width: 44%; height: auto; }
+.calendar .on span { font-size: 11px; }
+.calendar .on small { font-size: 9px; }
 .calendar .now { outline: 2px solid var(--title-3); outline-offset: -2px; }
 .cal-sum { margin: 10px 0 0; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
@@ -181,7 +184,7 @@ button.mini.armed { background: var(--bad-bg); color: var(--bad); border-color: 
 .event time { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .event .tag { font-size: 11.5px; text-align: center; border-radius: 999px; background: var(--accent-soft); padding: 1px 0; }
 .install { display: flex; gap: 14px; align-items: flex-start; }
-.install > svg { width: 44px; height: 58px; flex: none; }
+.install > img { width: 52px; height: auto; flex: none; }
 .install h3 { margin: 0 0 4px; }
 .install .hint { margin: 0 0 6px; }
 .install-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
@@ -201,6 +204,73 @@ footer p:last-child { margin-bottom: 0; }
 .pick-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; text-align: center; cursor: pointer; }
 .pick-btn.quiet { background: var(--panel); color: var(--accent); border-color: var(--accent-line); }
 .pick-input:focus-visible + .pick-btn { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- 처음 설정과 사용법 안내 ---- */
+body.onboarding .tabs, body.onboarding #install { display: none; }
+.mascot-hi { display: flex; gap: 12px; align-items: center; }
+.mascot-hi img { width: 72px; height: auto; flex: none; }
+.mascot-hi h2 { font: 400 clamp(22px, 5vw, 28px)/1.25 var(--display); margin: 0 0 2px; color: var(--accent); }
+.settings { display: grid; gap: 14px; }
+.set-card { display: grid; gap: 14px; }
+.set-card h3 { display: flex; align-items: center; gap: 8px; margin: 0; font: 400 19px/1.3 var(--display); }
+.set-card h3 .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 400 15px/28px var(--display); text-align: center; flex: none; }
+.field { width: 100%; font: 16px var(--body); padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--well); color: var(--ink); }
+.field:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+select.field { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+.setup-go { width: 100%; min-height: 52px; font-size: 16px; }
+.setup-note { color: var(--bad); font-weight: 600; font-size: 13.5px; margin: 0; text-align: center; }
+.guide-card { display: grid; gap: 16px; justify-items: center; text-align: center; padding-block: 28px; }
+.guide-card .tansomi { width: min(220px, 56vw); height: auto; animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.bubble { position: relative; background: var(--accent-soft); border-radius: var(--radius); padding: 16px 18px; max-width: 46ch; text-align: left; }
+.bubble::before { content: ""; position: absolute; top: -10px; left: 50%; margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom-color: var(--accent-soft); }
+.bubble h3 { margin: 0 0 6px; font: 400 20px/1.3 var(--display); color: var(--accent); }
+.bubble p { margin: 0; }
+.slide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--panel); border: 1px solid var(--accent-line); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+.dots { display: flex; gap: 6px; }
+.dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--track); }
+.dots span.on { background: var(--accent); width: 22px; border-radius: 999px; }
+.guide-btns { display: flex; gap: 8px; width: 100%; max-width: 360px; }
+.guide-btns button { flex: 1; min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .guide-card .tansomi { animation: none; } }
+
+/* ---- 홈 대시보드 ---- */
+.hello { display: flex; align-items: center; gap: 12px; }
+.hello img { width: 52px; height: auto; flex: none; }
+.hello div { flex: 1; min-width: 0; }
+.hello h2 { font: 400 20px/1.3 var(--display); margin: 0; }
+.dash { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 10px; }
+.ring-box { position: relative; width: 150px; aspect-ratio: 1; }
+.ring-box svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-text b { font: 400 34px/1 var(--display); color: var(--accent); }
+.ring-text span { font-size: 12px; color: var(--muted); }
+.dash .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dash .tile b { font-size: 22px; }
+.tile b.minus { color: var(--bad); }
+@media (max-width: 420px) { .dash { grid-template-columns: minmax(0, 1fr); justify-items: center; } .dash .tiles { width: 100%; } }
+.bars { display: grid; gap: 8px; margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
+.bar-row .bar { height: 14px; background: var(--track); border-radius: 999px; overflow: hidden; }
+.bar-row .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bar-row.now .bar i { background: var(--title-3); }
+.bar-row span:last-child { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---- 텀블러 기록 ---- */
+.cal-head .cal-add { width: 44px; height: 44px; min-height: 44px; padding: 0; font: 400 26px/1 var(--display); flex: none; }
+.cal-head .cal-add[aria-expanded="true"] { background: var(--panel); color: var(--accent); border-color: var(--accent); }
+.add-menu { display: grid; gap: 8px; background: var(--well); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 12px; }
+.add-menu > button, .add-menu .pick-btn { width: 100%; min-height: 48px; }
+.add-menu .pick-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.record-msg { text-align: center; }
+.profile { display: flex; align-items: center; gap: 14px; }
+.profile img { width: 64px; height: auto; flex: none; }
+.profile h2 { font: 400 22px/1.3 var(--display); margin: 0; }
+details.more > summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: "펼치기"; font-size: 12px; color: var(--accent); font-weight: 500; }
+details.more[open] > summary::after { content: "접기"; }
+details.more[open] > summary { margin-bottom: 10px; }
 
 /* 마우스를 쓰는 기기: 메뉴에 올리면 살짝 표시한다 */
 @media (hover: hover) {
@@ -229,9 +299,7 @@ footer p:last-child { margin-bottom: 0; }
    넓은 화면에서는 같은 모습을 가운데에 놓는다. */
 @media all {
   .wrap { max-width: 680px; }
-  html { scroll-padding-top: 84px; }
-  .wrap { padding-block: 16px calc(32px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
-  header { display: contents; } /* 메뉴가 페이지 전체에서 위에 붙어 있도록 header 상자를 없앤다 */
+  .wrap { padding-block: 16px calc(100px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
   .view { gap: 14px; }
   .results { gap: 14px; }
   .panel { padding: 18px; }
@@ -239,11 +307,10 @@ footer p:last-child { margin-bottom: 0; }
   .lead { display: none; }
   .intro { font-size: 13px; font-weight: 400; padding: 8px 12px; }
   .hero { margin-bottom: 0; }
-  .mascot { width: 56px; }
+  .mascot { width: 60px; }
   header h1 { font-size: clamp(24px, 7.5vw, 34px); }
-  .tabs { position: sticky; top: 0; z-index: 20; width: auto; max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; overflow: visible; border-width: 0 0 1px; box-shadow: 0 4px 16px var(--shadow);
-    margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-    padding: calc(6px + env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-right, 0px)) 6px max(6px, env(safe-area-inset-left, 0px)); background: var(--panel); border-radius: 0 0 var(--radius) var(--radius); }
+  .tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 20; width: min(100%, 680px); max-width: none; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; overflow: visible; border-width: 1px 1px 0; box-shadow: 0 -4px 18px var(--shadow);
+    padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); background: var(--panel); border-radius: var(--radius) var(--radius) 0 0; }
   .tabs button { display: grid; justify-items: center; gap: 2px; min-width: 0; min-height: 52px; padding: 5px 2px; border-radius: 999px; font-size: 11.5px; line-height: 1.2; white-space: normal; }
   .tabs button[aria-current="page"] { background: var(--accent-soft); border-color: transparent; color: var(--ink); }
   .tab-full { display: none; }
@@ -294,21 +361,20 @@ footer p:last-child { margin-bottom: 0; }
   </svg>
   <header>
     <div class="hero">
-      <svg class="mascot" viewBox="0 0 64 84" aria-hidden="true"><use href="#tumbler"/></svg>
+      <img class="mascot mascot-img" alt="" aria-hidden="true">
       <h1 aria-label="내 텀블러는 친환경일까?">
         <span aria-hidden="true"><span class="word"><span class="syl" style="--i:0">내</span></span><span class="word"><span class="syl" style="--i:1">텀</span><span class="syl" style="--i:2">블</span><span class="syl" style="--i:3">러</span><span class="syl" style="--i:4">는</span></span><span class="word"><span class="syl" style="--i:5">친</span><span class="syl" style="--i:6">환</span><span class="syl" style="--i:7">경</span><span class="syl" style="--i:8">일</span><span class="syl" style="--i:9">까</span><span class="syl mark" style="--i:10">?</span></span></span>
       </h1>
     </div>
-    <nav class="tabs" aria-label="메뉴">
-      <button type="button" data-go="home" aria-current="page" aria-label="홈"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="tab-full">홈</span><span class="tab-short">홈</span></button>
-      <button type="button" data-go="about" aria-label="소개"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="tab-full">소개</span><span class="tab-short">소개</span></button>
-      <button type="button" data-go="today" aria-label="오늘의 텀블러"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M6 6h12l-1.4 14a1 1 0 0 1-1 1H8.400a1 1 0 0 1-1-1z"/></svg><span class="tab-full">오늘의 텀블러</span><span class="tab-short">오늘</span></button>
-      <button type="button" data-go="history" aria-label="텀블러 진단 기록"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6M9 16h4"/></svg><span class="tab-full">텀블러 진단 기록</span><span class="tab-short">진단 기록</span></button>
-      <button type="button" data-go="me" aria-label="마이페이지"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span class="tab-full">마이페이지</span><span class="tab-short">마이</span></button>
-    </nav>
   </header>
+  <nav class="tabs" aria-label="메뉴">
+      <button type="button" data-go="home" aria-label="홈" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="tab-full">홈</span><span class="tab-short">홈</span></button>
+      <button type="button" data-go="record" aria-label="텀블러기록"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="tab-full">텀블러기록</span><span class="tab-short">텀블러기록</span></button>
+      <button type="button" data-go="check" aria-label="텀블러 진단"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M6 6h12l-1.4 14a1 1 0 0 1-1 1H8.4a1 1 0 0 1-1-1z"/><path d="M10 12l1.6 1.6L14.5 10"/></svg><span class="tab-full">텀블러 진단</span><span class="tab-short">텀블러 진단</span></button>
+      <button type="button" data-go="me" aria-label="마이페이지"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span class="tab-full">마이페이지</span><span class="tab-short">마이페이지</span></button>
+  </nav>
   <section class="panel install" id="install" hidden>
-    <svg viewBox="0 0 64 84" aria-hidden="true"><use href="#tumbler"/></svg>
+    <img class="mascot-img" alt="" aria-hidden="true">
     <div>
       <h3>앱처럼 쓰기</h3>
       <p class="hint" id="install-ios" hidden>Safari에서 공유 버튼(□↑)을 누르고 <strong>홈 화면에 추가</strong>를 고르세요. 공유 버튼이 안 보이면 ⋯ 버튼을 먼저 누릅니다. 홈 화면 아이콘으로 열면 주소창 없이 앱처럼 열립니다.</p>
@@ -320,54 +386,169 @@ footer p:last-child { margin-bottom: 0; }
       </div>
     </div>
   </section>
-  <div class="view" data-view="home">
-  <p class="intro lead">텀블러는 만들 때 일회용컵보다 탄소를 훨씬 많이 배출합니다. 내 사용 습관으로 그 탄소를 회수했는지 계산합니다. 처음 보이는 값은 예시이니 내 습관으로 바꿔 보세요.</p>
-  <p class="intro">입력한 값과 올린 사진은 이 기기의 브라우저에만 저장되며 어디에도 전송되지 않습니다.</p>
-  <div class="grid">
-    <details class="habit" id="habit">
-    <summary class="panel"><span class="habit-title">내 습관 입력·바꾸기</span><span class="hint" id="habit-text"></span></summary>
-    <form class="panel" id="form">
-      <fieldset><legend>텀블러 소재</legend><div class="seg" id="material"></div></fieldset>
-      <fieldset><legend>주된 세척 방식</legend><div class="seg" id="wash"></div></fieldset>
-      <fieldset><legend>텀블러가 없으면 받았을 컵</legend><div class="seg" id="cup"></div></fieldset>
-      <div><div class="row"><label class="name" for="owned">가지고 있는 텀블러</label><output id="owned-v"></output></div>
-        <input type="range" id="owned" min="1" max="10" step="1" value="3"></div>
-      <div><div class="row"><label class="name" for="perweek">일주일 사용 횟수</label><output id="perweek-v"></output></div>
-        <input type="range" id="perweek" min="0" max="21" step="1" value="3"></div>
-      <div><div class="row"><label class="name" for="months">사용한 기간</label><output id="months-v"></output></div>
-        <input type="range" id="months" min="1" max="120" step="1" value="12">
-        <p class="hint">오늘의 텀블러에 기록한 사용은 여기에 자동으로 더해집니다.</p></div>
-      <div><div class="row"><label class="name" for="subst">일회용컵을 실제로 대신한 비율</label><output id="subst-v"></output></div>
-        <input type="range" id="subst" min="0" max="100" step="5" value="80">
-        <p class="hint">집에서 물만 담아 마신 경우는 일회용컵을 대신한 것이 아닙니다.</p></div>
-      <div><div class="row"><label class="name" for="washrate">사용 후 세척하는 비율</label><output id="washrate-v"></output></div>
-        <input type="range" id="washrate" min="0" max="100" step="5" value="100"></div>
+
+  <div class="view" data-view="setup" hidden>
+    <section class="panel mascot-hi">
+      <img class="mascot-img" alt="탄소미">
+      <div><h2>반가워요! 저는 탄소미예요</h2><p class="hint">나에게 맞게 네 가지만 설정해 주세요. 나중에 마이페이지에서 언제든 바꿀 수 있어요.</p></div>
+    </section>
+    <div id="setup-slot">
+    <form id="form" class="settings">
+      <section class="panel set-card">
+        <h3><span class="num">1</span>닉네임</h3>
+        <div><label class="name" for="nickname">불러 드릴 이름</label>
+          <input type="text" class="field" id="nickname" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="예: 초록이" style="margin-top:6px"></div>
+        <p class="hint">이 기기에만 저장되며 어디에도 보내지 않습니다.</p>
+      </section>
+      <section class="panel set-card">
+        <h3><span class="num">2</span>가지고 있는 텀블러</h3>
+        <fieldset><legend>텀블러 소재</legend><div class="seg" id="material"></div></fieldset>
+        <div><div class="row"><label class="name" for="owned">가지고 있는 텀블러 개수</label><output id="owned-v"></output></div>
+          <input type="range" id="owned" min="1" max="10" step="1" value="3">
+          <p class="hint">쓰지 않고 보관만 하는 텀블러도 만들 때 탄소를 냈으니 함께 세어 주세요.</p></div>
+      </section>
+      <section class="panel set-card">
+        <h3><span class="num">3</span>내 습관</h3>
+        <div><div class="row"><label class="name" for="perweek">일주일 사용 횟수</label><output id="perweek-v"></output></div>
+          <input type="range" id="perweek" min="0" max="21" step="1" value="3"></div>
+        <fieldset><legend>주된 세척 방식</legend><div class="seg" id="wash"></div></fieldset>
+        <fieldset><legend>텀블러가 없으면 받았을 컵</legend><div class="seg" id="cup"></div></fieldset>
+        <div><div class="row"><label class="name" for="subst">일회용컵을 실제로 대신한 비율</label><output id="subst-v"></output></div>
+          <input type="range" id="subst" min="0" max="100" step="5" value="80">
+          <p class="hint">집에서 물만 담아 마신 경우는 일회용컵을 대신한 것이 아닙니다.</p></div>
+        <div><div class="row"><label class="name" for="washrate">사용 후 세척하는 비율</label><output id="washrate-v"></output></div>
+          <input type="range" id="washrate" min="0" max="100" step="5" value="100"></div>
+      </section>
+      <section class="panel set-card">
+        <h3><span class="num">4</span>구매 시기와 용량</h3>
+        <fieldset><legend>구매한 때</legend>
+          <div class="pair"><select class="field" id="buy-year" aria-label="구매한 해"></select><select class="field" id="buy-month" aria-label="구매한 달"></select></div>
+          <p class="hint" id="months-v"></p></fieldset>
+        <input type="range" id="months" min="1" max="120" step="1" value="12" hidden>
+        <fieldset><legend>텀블러 용량</legend><div class="seg" id="capacity"></div></fieldset>
+      </section>
     </form>
-    </details>
-    <div class="results">
-      <section class="panel" aria-live="polite">
-        <span class="status" id="status"></span>
-        <p class="headline" id="headline"></p>
-        <p class="sub" id="sub"></p>
-        <div class="gauge" id="gauge">
-          <div class="track"><div class="band" id="band"></div><div class="fill" id="fill"></div><div class="fill-rec" id="fill-rec" hidden></div><svg class="goal" id="goal" viewBox="0 0 64 84" role="img" aria-label="본전 지점"><use href="#tumbler"/></svg></div>
-          <div class="scale"><span id="scale-now"></span><span id="scale-goal"></span></div>
-        </div>
-      </section>
-      <section class="panel">
-        <h2>사용 횟수에 따른 누적 탄소 수지</h2>
-        <p class="hint">0보다 위로 올라가면 일회용컵을 썼을 때보다 탄소를 줄인 것입니다. 띠는 90% 구간입니다.</p>
-        <div class="chartbox"><svg id="chart" viewBox="0 0 640 280" role="img" aria-label="사용 횟수에 따른 누적 탄소 수지 그래프"></svg><div class="tip" id="tip" hidden></div></div>
-      </section>
-      <section class="panel">
-        <h2>습관을 바꾸면 손익분기가 어떻게 달라질까</h2>
-        <div class="tablewrap"><table><thead><tr><th>조건</th><th>필요 사용 횟수</th><th>지금 습관으로 걸리는 기간</th><th>도달 확률</th></tr></thead><tbody id="whatif"></tbody></table></div>
-      </section>
     </div>
+    <p class="setup-note" id="setup-note" aria-live="polite" hidden></p>
+    <button type="button" class="setup-go" id="setup-done">설정 완료</button>
   </div>
+
+  <div class="view" data-view="guide" hidden>
+    <section class="panel guide-card">
+      <img class="tansomi mascot-img" alt="탄소미">
+        <div class="bubble slide" data-slide="0"><span class="slide-tag">안녕하세요</span><h3><span class="nick-name"></span>님, 반가워요! 저는 탄소미예요.</h3><p>텀블러는 만들 때 일회용컵보다 탄소를 훨씬 많이 내요. 그래서 충분히 오래 써야 비로소 본전이 돼요. 제가 본전까지 함께 갈게요!</p></div>
+        <div class="bubble slide" data-slide="1" hidden><span class="slide-tag">홈</span><h3>몇 번 더 쓰면 본전인지 알려 드려요</h3><p>홈에서 본전까지 남은 횟수, 대신한 일회용컵, 줄인 탄소를 그래프로 한눈에 볼 수 있어요.</p></div>
+        <div class="bubble slide" data-slide="2" hidden><span class="slide-tag">텀블러기록</span><h3>쓴 날은 잎사귀로 남겨요</h3><p>달력 오른쪽 위의 + 버튼을 누르고 기록하기를 누르면 그날에 잎사귀가 생겨요. 기록은 홈 계산에 바로 더해져요.</p></div>
+        <div class="bubble slide" data-slide="3" hidden><span class="slide-tag">텀블러 진단</span><h3>속이 괜찮은지 봐 드려요</h3><p>텀블러 안쪽 사진을 찍으면 지금 상태와 관리 방법을 알려 드리고, 결과는 진단 기록에 차곡차곡 쌓여요.</p></div>
+        <div class="bubble slide" data-slide="4" hidden><span class="slide-tag">마이페이지</span><h3>설정은 언제든 바꿀 수 있어요</h3><p>닉네임, 텀블러, 습관은 마이페이지에서 고칠 수 있어요. 모든 기록은 이 기기에만 저장돼요. 이제 시작해 볼까요?</p></div>
+      <div class="dots" id="guide-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      <div class="guide-btns">
+        <button type="button" class="quiet" id="guide-prev">이전</button>
+        <button type="button" id="guide-next">다음</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="view" data-view="home" hidden>
+    <section class="panel hello">
+      <img class="mascot-img" alt="" aria-hidden="true">
+      <div><h2 id="hello"></h2><p class="hint" id="my-tumbler"></p></div>
+      <button type="button" class="mini" data-go="me">설정</button>
+    </section>
+    <section class="panel" aria-live="polite">
+      <span class="status" id="status"></span>
+      <p class="headline" id="headline"></p>
+      <p class="sub" id="sub"></p>
+      <div class="gauge" id="gauge">
+        <div class="track"><div class="band" id="band"></div><div class="fill" id="fill"></div><div class="fill-rec" id="fill-rec" hidden></div><svg class="goal" id="goal" viewBox="0 0 64 84" role="img" aria-label="본전 지점"><use href="#tumbler"/></svg></div>
+        <div class="scale"><span id="scale-now"></span><span id="scale-goal"></span></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>나의 환경 기여</h2>
+      <div class="dash">
+        <div class="ring-box">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="14"/><circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 314.16"/></svg>
+          <div class="ring-text"><b id="ring-pct">0%</b><span>본전 달성</span></div>
+        </div>
+        <div class="tiles">
+          <div class="tile"><b id="dash-cups">0개</b><span>대신한 일회용컵</span></div>
+          <div class="tile"><b id="dash-saved">0kg</b><span>컵 대신 줄인 탄소</span></div>
+          <div class="tile"><b id="dash-net">0kg</b><span>지금 탄소 수지</span></div>
+          <div class="tile"><b id="dash-leaf">0</b><span>에코 잎사귀</span></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:10px">사용 횟수는 마이페이지의 습관으로 추정한 값에 텀블러기록을 더한 것입니다. 탄소 수지가 0보다 크면 텀블러를 만들 때 낸 탄소까지 모두 갚은 것입니다.</p>
+    </section>
+    <section class="panel">
+      <h2>월별 텀블러기록</h2>
+      <p class="hint">최근 6개월 동안 기록한 횟수와 그만큼 일회용컵 대신 줄인 탄소입니다.</p>
+      <div class="bars" id="month-bars"></div>
+    </section>
+    <section class="panel">
+      <h2>사용 횟수에 따른 누적 탄소 수지</h2>
+      <p class="hint">0보다 위로 올라가면 일회용컵을 썼을 때보다 탄소를 줄인 것입니다. 띠는 90% 구간입니다.</p>
+      <div class="chartbox"><svg id="chart" viewBox="0 0 640 280" role="img" aria-label="사용 횟수에 따른 누적 탄소 수지 그래프"></svg><div class="tip" id="tip" hidden></div></div>
+    </section>
+    <section class="panel">
+      <h2>습관을 바꾸면 손익분기가 어떻게 달라질까</h2>
+      <div class="tablewrap"><table><thead><tr><th>조건</th><th>필요 사용 횟수</th><th>지금 습관으로 걸리는 기간</th><th>도달 확률</th></tr></thead><tbody id="whatif"></tbody></table></div>
+    </section>
+  </div>
+
+  <div class="view" data-view="record" hidden>
+    <p class="notice" data-storage-notice hidden></p>
+    <section class="panel">
+      <div class="cal-box">
+        <div class="cal-head">
+          <button type="button" class="mini" id="cal-prev" aria-label="이전 달">‹</button>
+          <h3 id="cal-title" aria-live="polite"></h3>
+          <button type="button" class="mini" id="cal-next" aria-label="다음 달">›</button>
+          <button type="button" class="cal-add" id="cal-add" aria-label="기록 추가" aria-expanded="false" aria-controls="add-menu">+</button>
+        </div>
+        <div class="add-menu" id="add-menu" hidden>
+          <button type="button" id="quick-record">오늘 기록하기</button>
+          <div class="pick-row">
+            <input type="file" id="use-photo-cam" class="pick-input" accept="image/*" capture="environment">
+            <label class="pick-btn quiet" for="use-photo-cam">사진 찍고 기록</label>
+            <input type="file" id="use-photo" class="pick-input" accept="image/*">
+            <label class="pick-btn quiet" for="use-photo">앨범 사진으로 기록</label>
+          </div>
+          <button type="button" class="mini" id="undo-record" hidden>오늘 마지막 기록 지우기</button>
+          <p class="hint">하루 첫 기록 +10, 같은 날 추가 기록 +2(3번까지), 7일 연속 기록마다 +20 잎사귀.</p>
+        </div>
+        <p class="cheer record-msg" id="use-cheer" aria-live="polite" hidden></p>
+        <p class="hint record-msg" id="use-note" aria-live="polite"></p>
+        <div class="calendar" id="calendar" role="img"></div>
+        <p class="hint cal-sum" id="cal-sum"></p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="leafline">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#leaf"/></svg>
+        <div><b id="leaf-total">0</b> <span class="hint">에코 잎사귀</span></div>
+      </div>
+      <div class="levelbar"><div id="level-fill"></div></div>
+      <p class="hint" id="level-text"></p>
+      <div class="tiles" style="margin-top:12px">
+        <div class="tile"><b id="stat-streak">0일</b><span>연속 기록</span></div>
+        <div class="tile"><b id="stat-today">0회</b><span>오늘 기록</span></div>
+        <div class="tile"><b id="stat-uses">0회</b><span>전체 기록</span></div>
+      </div>
+      <p class="detail" id="use-effect" style="margin:12px 0 10px"></p>
+      <button type="button" class="quiet" data-go="home">홈 대시보드 보기</button>
+    </section>
+    <section class="panel" id="use-photos" hidden>
+      <h3>사진 기록</h3>
+      <div class="gallery" id="use-gallery"></div>
+    </section>
+  </div>
+
+  <div class="view" data-view="check" hidden>
+    <p class="notice" data-storage-notice hidden></p>
   <section class="panel" id="diagnosis">
     <h2>텀블러 내부 사진 진단</h2>
-    <p class="hint">내부 사진을 올리면 지금 상태, 남은 수명, 관리 방법을 무료로 추정해 알려 줍니다. 위에서 고른 소재와 사용 습관도 함께 참고합니다.</p>
+    <p class="hint">내부 사진을 올리면 지금 상태, 남은 수명, 관리 방법을 무료로 추정해 알려 줍니다. 마이페이지에서 고른 소재와 사용 습관도 함께 참고합니다.</p>
     <div class="diag">
       <div class="diag-input">
         <div class="pick-row">
@@ -404,96 +585,9 @@ footer p:last-child { margin-bottom: 0; }
       </div>
     </div>
   </section>
-  </div>
-
-  <div class="view" data-view="about" hidden>
-    <section class="panel prose">
-      <h2 class="big">이 사이트를 만든 이유</h2>
-      <p>텀블러는 친환경 상품으로 알려져 있지만, 만들 때는 일회용컵보다 탄소를 훨씬 많이 배출합니다. 그래서 충분히 오래 써야 비로소 일회용컵보다 나아집니다. 쓰지 않는 텀블러를 여러 개 갖고 있으면 오히려 탄소가 늘어날 수 있습니다.</p>
-      <p>이 사이트는 "내 텀블러는 몇 번을 써야 본전일까?"를 내 습관에 맞게 계산해 보고, 매일의 사용을 기록하며 그 지점까지 다가가도록 돕기 위해 만들었습니다. 텀블러를 더 사는 것보다 가진 텀블러를 오래 쓰는 것이 중요하다는 점을 보여 주는 것이 목표입니다.</p>
-      <p>공공 배출계수와 가정값을 함께 쓰기 때문에 숫자는 참고용으로 봐 주세요.</p>
-    </section>
     <section class="panel">
-      <h2 class="big">사용 방법</h2>
-      <ol class="steps">
-        <li><span class="num">1</span><div><strong>홈에서 내 습관 입력하기</strong><span class="detail">소재, 세척 방식, 보유 개수, 사용 빈도를 고르면 본전까지 몇 번 더 써야 하는지 바로 계산합니다.</span></div></li>
-        <li><span class="num">2</span><div><strong>오늘의 텀블러 기록하기</strong><span class="detail">텀블러를 쓴 날 사진을 올리면 에코 잎사귀 포인트가 쌓이고, 홈의 그래프에서 내 위치가 올라갑니다.</span></div></li>
-        <li><span class="num">3</span><div><strong>내부 사진으로 상태 진단하기</strong><span class="detail">홈 아래쪽의 사진 진단에 텀블러 내부 사진을 올리면 상태와 관리 방법을 알려 주고, 결과는 진단 기록에 쌓입니다.</span></div></li>
-        <li><span class="num">4</span><div><strong>마이페이지에서 돌아보기</strong><span class="detail">마지막 접속 시간과 지금까지의 활동을 한눈에 볼 수 있습니다.</span></div></li>
-      </ol>
-    </section>
-    <section class="panel prose">
-      <h2 class="big">내 기록은 어디에 저장되나요?</h2>
-      <p>회원가입이 없고 서버도 쓰지 않습니다. 기록과 사진은 지금 쓰는 브라우저 안에만 저장되며 어디에도 보내지 않습니다. 그래서 다른 기기에서는 보이지 않고, 브라우저 데이터를 지우면 함께 사라집니다. 여러 사람이 함께 쓰는 기기에서는 다음 사람에게 기록이 보일 수 있으니 마이페이지에서 지워 주세요.</p>
-      <p data-site-only hidden><strong>아이폰에서 앱처럼 쓰기:</strong> Safari로 이 주소를 열고 공유 버튼(□↑)에서 <strong>홈 화면에 추가</strong>를 고르면 홈 화면 아이콘이 생깁니다. 아이콘으로 열면 주소창 없이 열리고, 신호가 없어도 쓸 수 있습니다. 홈 화면 앱은 Safari와 저장 공간이 따로라 Safari에 남긴 기록과 사진은 옮겨지지 않습니다.</p>
-      <p data-site-only hidden>Safari는 오래 방문하지 않은 사이트의 저장 내용을 지울 수 있습니다. 홈 화면에 추가해 쓰면 더 오래 보존되고, 간직할 사진은 오늘의 텀블러에서 저장해 두세요.</p>
-      <p>에코 잎사귀 포인트는 꾸준한 사용을 돕는 재미 요소이며 현금이나 상품으로 바꿀 수 없습니다. 올린 사진이 실제 텀블러인지는 검사하지 않습니다.</p>
-    </section>
-  </div>
-
-  <div class="view" data-view="today" hidden>
-    <p class="notice" data-storage-notice hidden></p>
-    <div class="two">
-      <section class="panel">
-        <h2 class="big">오늘의 텀블러</h2>
-        <p class="hint">오늘 텀블러를 썼다면 사진을 올려 주세요. 기록 한 번이 사용 1회로 홈의 그래프에 더해집니다.</p>
-        <div class="diag-input" style="margin-top:12px">
-          <div class="pick-row">
-            <input type="file" id="use-photo-cam" class="pick-input" accept="image/*" capture="environment">
-            <label class="pick-btn" for="use-photo-cam">카메라로 찍기</label>
-            <label class="pick-btn quiet" for="use-photo">앨범에서 선택</label>
-          </div>
-          <label class="drop" id="use-drop" for="use-photo">
-            <input type="file" id="use-photo" accept="image/*">
-            <span id="use-text">사진을 찍거나 파일을 선택하세요</span>
-            <img id="use-preview" alt="오늘의 텀블러 사진" hidden>
-          </label>
-          <div class="btns"><button type="button" id="use-submit">기록하고 잎사귀 받기</button></div>
-          <p class="cheer" id="use-cheer" aria-live="polite" hidden></p>
-          <p class="hint" id="use-note" aria-live="polite"></p>
-          <p class="hint">하루 첫 기록 +10, 같은 날 추가 기록 +2(3번까지), 7일 연속 기록마다 +20. 사진과 기록은 이 기기에만 저장됩니다.</p>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="leafline">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#leaf"/></svg>
-          <div><b id="leaf-total">0</b> <span class="hint">에코 잎사귀</span></div>
-        </div>
-        <div class="levelbar"><div id="level-fill"></div></div>
-        <p class="hint" id="level-text"></p>
-        <div class="tiles" style="margin-top:12px">
-          <div class="tile"><b id="stat-streak">0일</b><span>연속 기록</span></div>
-          <div class="tile"><b id="stat-today">0회</b><span>오늘 기록</span></div>
-          <div class="tile"><b id="stat-uses">0회</b><span>전체 기록</span></div>
-        </div>
-        <p class="detail" id="use-effect" style="margin:12px 0 10px"></p>
-        <button type="button" class="quiet" data-go="home">홈에서 그래프 보기</button>
-      </section>
-    </div>
-    <section class="panel">
-      <div class="cal-box">
-        <div class="cal-head">
-          <button type="button" class="mini" id="cal-prev" aria-label="이전 달">‹</button>
-          <h3 id="cal-title" aria-live="polite"></h3>
-          <button type="button" class="mini" id="cal-next" aria-label="다음 달">›</button>
-        </div>
-        <div class="calendar" id="calendar" role="img"></div>
-        <p class="hint cal-sum" id="cal-sum"></p>
-      </div>
-    </section>
-    <section class="panel">
-      <h3>사용 기록</h3>
-      <div class="gallery" id="use-gallery"></div>
-      <p class="hint" id="use-remote" hidden></p>
-      <p class="empty" id="use-empty">아직 기록이 없습니다. 오늘 쓴 텀블러 사진을 올려 첫 잎사귀를 받아 보세요.</p>
-    </section>
-  </div>
-
-  <div class="view" data-view="history" hidden>
-    <p class="notice" data-storage-notice hidden></p>
-    <section class="panel">
-      <h2 class="big">텀블러 진단 기록</h2>
-      <p class="hint">홈의 사진 진단 결과가 시간순으로 쌓입니다. 같은 텀블러를 주기적으로 찍으면 변화를 비교할 수 있습니다.</p>
+      <h2 class="big">진단 기록</h2>
+      <p class="hint">사진 진단 결과가 시간순으로 쌓입니다. 같은 텀블러를 주기적으로 찍으면 변화를 비교할 수 있습니다.</p>
       <div class="tiles" style="margin-top:12px">
         <div class="tile"><b id="diag-total">0회</b><span>전체 진단</span></div>
         <div class="tile"><b id="diag-good">0회</b><span>양호</span></div>
@@ -504,23 +598,18 @@ footer p:last-child { margin-bottom: 0; }
     <section class="panel">
       <div id="diag-list"></div>
       <div id="diag-empty-box">
-        <p class="empty" style="margin-bottom:10px">아직 진단 기록이 없습니다. 홈의 사진 진단에서 텀블러 내부 사진을 분석해 보세요.</p>
-        <button type="button" class="quiet" data-go="home" data-anchor="diagnosis">사진 진단하러 가기</button>
+        <p class="empty">아직 진단 기록이 없습니다. 위에서 텀블러 내부 사진을 찍어 분석해 보세요.</p>
       </div>
     </section>
   </div>
 
   <div class="view" data-view="me" hidden>
     <p class="notice" data-storage-notice hidden></p>
-    <section class="panel">
-      <h2 class="big">마이페이지</h2>
-      <div class="tiles">
-        <div class="tile"><b id="me-last" style="font-size:18px"></b><span>마지막 접속</span></div>
-        <div class="tile"><b id="me-now" style="font-size:18px"></b><span>이번 접속</span></div>
-        <div class="tile"><b id="me-first" style="font-size:18px"></b><span>첫 방문</span></div>
-        <div class="tile"><b id="me-visits" style="font-size:18px"></b><span>총 방문</span></div>
-      </div>
+    <section class="panel profile">
+      <img class="mascot-img" alt="" aria-hidden="true">
+      <div><h2 id="me-name"></h2><p class="hint" id="me-tumbler"></p></div>
     </section>
+    <div id="me-slot"></div>
     <section class="panel">
       <h3>나의 활동</h3>
       <div class="tiles">
@@ -531,14 +620,52 @@ footer p:last-child { margin-bottom: 0; }
         <div class="tile"><b id="me-diag">0회</b><span>사진 진단</span></div>
         <div class="tile"><b id="me-saved">0kg</b><span>줄인 탄소(추정)</span></div>
       </div>
+      <div class="tiles" style="margin-top:10px">
+        <div class="tile"><b id="me-last" style="font-size:16px"></b><span>마지막 접속</span></div>
+        <div class="tile"><b id="me-first" style="font-size:16px"></b><span>첫 방문</span></div>
+        <div class="tile"><b id="me-visits" style="font-size:16px"></b><span>총 방문</span></div>
+      </div>
+      <span id="me-now" hidden></span>
     </section>
     <section class="panel">
-      <h3>활동 기록</h3>
-      <div class="timeline" id="me-timeline"></div>
+      <details class="more">
+        <summary>활동 기록</summary>
+        <div class="timeline" id="me-timeline"></div>
+      </details>
+    </section>
+    <section class="panel">
+      <details class="more">
+        <summary>이 앱을 만든 이유</summary>
+        <div class="prose">
+          <p>텀블러는 친환경 상품으로 알려져 있지만, 만들 때는 일회용컵보다 탄소를 훨씬 많이 배출합니다. 그래서 충분히 오래 써야 비로소 일회용컵보다 나아집니다. 쓰지 않는 텀블러를 여러 개 갖고 있으면 오히려 탄소가 늘어날 수 있습니다.</p>
+          <p>"내 텀블러는 몇 번을 써야 본전일까?"를 내 습관에 맞게 계산하고, 매일의 사용을 기록하며 그 지점까지 다가가도록 돕기 위해 만들었습니다. 공공 배출계수와 가정값을 함께 쓰기 때문에 숫자는 참고용으로 봐 주세요.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>내 기록은 어디에 저장되나요?</summary>
+        <div class="prose">
+          <p>회원가입이 없고 서버도 쓰지 않습니다. 닉네임, 기록과 사진은 지금 쓰는 브라우저 안에만 저장되며 어디에도 보내지 않습니다. 그래서 다른 기기에서는 보이지 않고, 브라우저 데이터를 지우면 함께 사라집니다. 여러 사람이 함께 쓰는 기기에서는 다음 사람에게 기록이 보일 수 있으니 아래에서 지워 주세요.</p>
+          <p data-site-only hidden><strong>아이폰에서 앱처럼 쓰기:</strong> Safari로 이 주소를 열고 공유 버튼(□↑)에서 <strong>홈 화면에 추가</strong>를 고르면 홈 화면 아이콘이 생깁니다. 홈 화면 앱은 Safari와 저장 공간이 따로라 Safari에 남긴 기록과 사진은 옮겨지지 않습니다.</p>
+          <p>에코 잎사귀 포인트는 꾸준한 사용을 돕는 재미 요소이며 현금이나 상품으로 바꿀 수 없습니다.</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>계산 방식과 진단 안내</summary>
+        <div class="prose hint">
+          <p>사진 진단은 눈에 보이는 상태만 보고 추정한 참고 정보입니다. 세균, 중금속, 보온 성능은 사진으로 알 수 없고, 남은 수명은 측정값이 아닙니다. <span id="diag-privacy"></span></p>
+          <p>계산 방식: 필요 사용 횟수 = 보유 개수 × 텀블러 배출량 ÷ (대체 비율 × 컵 배출량 − 세척 비율 × 세척 배출량). 입력 불확실성을 반영한 표본 1,000개로 계산합니다.</p>
+          <p>배출계수는 한국환경산업기술원 환경성적표지 평가계수와 인증 현황을 사용했습니다. 제품 중량, 세척 물 사용량, 세제 계수 등은 가정값이며 측정값이 아닙니다. 결과는 참고용입니다.</p>
+        </div>
+      </details>
+    </section>
+    <section class="panel">
+      <h3>사용법 다시 보기</h3>
+      <p class="hint" style="margin-bottom:10px">탄소미가 앱 쓰는 방법을 다시 알려 드려요.</p>
+      <button type="button" class="quiet" id="replay-guide">사용법 보기</button>
     </section>
     <section class="panel">
       <h3>내 기록 지우기</h3>
-      <p class="hint" style="margin-bottom:10px">이 브라우저에 저장된 사진, 포인트, 활동 기록을 모두 지웁니다. 되돌릴 수 없습니다.</p>
+      <p class="hint" style="margin-bottom:10px">이 브라우저에 저장된 사진, 포인트, 활동 기록을 모두 지웁니다. 설정은 남습니다. 되돌릴 수 없습니다.</p>
       <button type="button" class="mini" id="clear-all">모든 기록 지우기</button>
     </section>
     <section class="panel" data-site-only hidden>
@@ -546,15 +673,11 @@ footer p:last-child { margin-bottom: 0; }
       <p class="hint" id="me-storage"></p>
     </section>
   </div>
-  <footer class="panel">
-    <p>사진 진단은 눈에 보이는 상태만 보고 추정한 참고 정보입니다. 세균, 중금속, 보온 성능은 사진으로 알 수 없고, 남은 수명은 측정값이 아닙니다. <span id="diag-privacy"></span></p>
-    <p>계산 방식: 필요 사용 횟수 = 보유 개수 × 텀블러 배출량 ÷ (대체 비율 × 컵 배출량 − 세척 비율 × 세척 배출량). 입력 불확실성을 반영한 표본 1,000개로 계산합니다.</p>
-    <p>배출계수는 한국환경산업기술원 환경성적표지 평가계수와 인증 현황을 사용했습니다. 제품 중량, 세척 물 사용량, 세제 계수 등은 가정값이며 측정값이 아닙니다. 결과는 참고용입니다.</p>
-  </footer>
 </div>
 
 <script>
 const DRAWS = {"tumbler":{"stainless":[2069.3,1810.2,2015.1,1747.6,1240.6,1936.5,1737.7,1507.0,1122.2,1699.6,1928.5,2066.2,1852.7,1580.1,1383.1,1296.7,1706.9,1489.1,2184.0,1485.5,1816.5,1392.1,2078.6,2160.1,2287.0,1352.6,1478.5,1322.8,1427.0,1955.4,1541.2,2102.8,1556.0,1289.9,1476.8,1470.7,1311.3,1749.8,1658.2,1644.0,1943.6,1990.4,1689.2,1311.7,2033.8,2179.2,1700.8,1473.2,2007.7,1288.5,1411.0,976.8,2178.7,1774.2,1868.8,1938.9,1969.0,1656.7,1392.9,1514.1,1691.2,1662.9,2056.4,1842.4,1502.2,1683.0,1740.9,1727.7,1158.2,1416.7,1649.0,1577.2,2417.1,1774.0,1358.9,1523.4,1367.6,1739.6,1872.6,1649.3,1507.4,1346.9,1961.8,1440.3,1070.8,1525.1,1597.2,1333.9,1135.7,1542.9,1373.9,1704.7,1814.9,1814.7,1376.5,1486.3,1637.3,1204.7,1270.5,2352.8,1752.9,1912.8,1587.0,2058.0,2278.4,1996.1,1484.2,1654.3,1442.2,1910.7,1453.0,1385.2,1454.8,1688.4,1670.9,1986.3,1741.7,1573.5,1650.9,1493.2,1518.1,1442.7,1313.3,1497.7,1200.3,1624.0,1300.1,1560.4,1314.2,1456.1,1355.7,2110.5,1567.0,1742.7,1530.0,1060.3,2333.7,1899.1,2238.3,1324.6,1680.4,1408.0,1919.0,1678.4,1670.8,1491.9,1435.5,1665.0,1540.7,1045.1,1746.8,2032.9,1328.2,1699.0,1392.1,2123.8,1432.4,1759.5,1927.6,2129.4,1490.4,2143.4,1513.7,1246.3,1814.2,1722.3,1792.3,1792.7,1467.1,2009.0,1737.1,1720.0,1514.3,1805.5,1316.9,1196.2,1654.3,2471.3,1806.5,1851.0,2321.2,1721.1,1645.0,1516.0,1863.6,1820.8,1674.3,1403.7,1804.5,1313.4,1880.5,1916.0,1603.5,1960.4,1329.6,1629.6,1645.1,2000.8,1275.1,1445.1,1684.9,2569.0,1653.7,1489.5,1121.7,1513.0,1095.1,1560.0,1271.5,1760.4,1863.4,1547.8,1563.4,1859.4,2039.7,1863.5,1393.8,1255.5,2038.6,1694.7,1580.4,1555.2,1726.2,2275.8,1759.3,1955.9,1104.9,1767.5,1884.0,1212.6,1430.9,1802.0,2501.1,1916.9,2469.5,1903.8,1310.0,1671.2,1027.3,1686.8,2043.2,1903.3,1624.8,1476.6,1875.6,1770.1,1748.6,1707.4,1216.5,1888.2,1496.4,1717.7,1626.5,1477.4,1594.6,2025.2,1895.2,1487.0,1284.9,1705.5,1437.8,2151.2,1355.9,1065.7,2048.2,1498.1,1604.4,1478.8,1257.7,1031.5,1407.3,1462.8,1170.0,1634.8,1603.2,1618.2,1523.1,1740.6,1955.0,2470.8,1317.5,1517.8,1781.4,1412.0,1486.5,1535.8,1377.6,1655.2,1894.7,1202.6,1999.1,1205.6,1876.9,1205.8,1664.0,2288.8,2076.5,1927.6,1458.5,1765.2,1702.6,1276.3,1950.4,1906.2,1641.2,1653.6,1844.4,1864.7,1334.3,1358.6,1804.5,1584.6,1623.6,1305.6,1641.4,1771.9,1382.1,1837.9,1515.6,2301.4,2029.6,1468.8,1656.4,1446.7,1707.1,1821.1,1723.8,1747.0,1996.1,1690.2,1995.6,1426.0,1859.1,1908.2,1201.5,2045.1,1341.3,2058.6,1403.9,1915.1,1210.5,2373.1,1939.8,1841.9,1655.9,1753.4,1856.2,1531.6,1684.7,1674.2,1474.4,1265.5,1837.6,1795.5,1655.0,1790.1,2016.8,1596.0,1715.7,1544.1,1926.5,1251.6,1377.8,1110.9,1579.8,1319.5,1670.9,1631.4,1467.3,1729.5,1755.9,1381.2,1578.2,1224.8,1467.2,1653.0,1831.6,1608.0,1766.2,1931.4,1525.8,1715.1,1961.5,1583.8,1429.2,2151.7,1733.0,2329.6,1064.8,2236.4,1713.3,1182.5,1832.7,1874.5,1023.7,1852.6,1603.9,1503.7,1319.1,1891.8,1441.6,1926.1,2128.9,1540.4,2250.1,2174.1,1806.5,2082.1,1393.5,2462.9,1684.5,2164.2,1457.7,2183.5,1031.1,1640.1,1327.8,2024.7,1064.4,1991.0,2017.3,1014.8,1155.0,1154.8,1966.6,1930.9,1630.4,2083.5,1302.5,2074.1,2162.7,1802.2,1602.0,1943.5,1087.1,1217.3,1173.7,1617.6,1744.3,1734.5,2439.5,1234.7,1806.2,1460.4,1308.6,1927.8,2336.4,1840.3,1414.4,1878.3,1456.9,2260.7,1734.3,1540.7,1353.9,1291.6,2118.0,1547.1,1802.9,2036.7,1279.9,1243.2,1771.0,1471.8,1814.1,1352.7,1579.2,2091.6,1279.9,1780.6,1622.8,1613.2,1553.9,1402.8,1260.5,1363.4,1585.2,1768.4,2021.8,1543.5,1720.3,1278.4,1499.1,1284.2,1225.2,1378.0,1934.3,1439.6,1628.6,1674.5,1610.9,1616.0,1641.6,1689.9,2177.5,1551.3,1179.7,1869.5,1370.1,1896.5,1695.5,1908.0,1908.6,1441.5,1569.8,1996.1,1506.1,1870.5,1735.7,1504.5,1296.7,2124.2,1291.0,1510.6,1556.5,1542.5,1333.2,1710.8,1234.8,1891.8,1762.8,1480.5,1586.6,1760.4,1316.7,1330.8,2211.5,1963.8,1795.8,1569.2,1578.2,2030.8,1801.5,1847.0,1231.3,1198.1,1513.1,1093.9,1522.7,2190.6,2490.0,1709.7,2552.0,2183.4,1460.6,1686.9,1345.4,1446.4,2057.9,1650.6,1527.9,1295.4,1494.7,2000.0,1448.2,1283.2,1451.5,1725.7,1853.3,1559.9,1142.3,1538.1,1922.2,1647.7,1889.9,2103.3,1597.0,1284.3,1653.7,1621.1,1260.7,1811.9,1671.5,1725.5,2123.8,1600.5,2273.2,1574.0,2007.3,1500.0,1598.9,1660.0,1190.0,1626.7,2502.9,1702.1,1433.9,1334.0,1503.6,1267.9,1935.5,1517.8,1912.1,1690.1,1134.2,1687.1,1836.4,1697.7,2721.6,1411.6,1392.6,2322.8,2217.1,2281.2,2251.2,2287.8,1905.6,1338.6,2341.1,1547.5,1841.2,1809.9,2093.4,2118.9,1434.5,2107.2,1662.9,1491.2,1157.1,1131.2,1976.7,1655.1,2479.9,1455.6,2718.2,1896.0,1946.1,1187.9,1909.6,1811.8,2368.7,1912.3,1447.5,1507.7,1241.2,1418.2,2125.1,1565.0,2091.3,2240.6,1884.9,1981.0,1130.3,1199.9,1950.4,1977.1,997.1,1606.7,2029.9,997.6,1714.7,2078.6,1800.2,1454.8,1876.7,1516.6,1728.0,1405.1,1914.5,1585.9,1314.5,1858.5,1351.3,1343.7,1537.4,2272.4,1652.5,2100.3,1612.6,1724.3,1649.2,1738.4,1972.4,2027.8,1789.9,1603.6,2126.4,1553.0,1591.0,1437.8,1509.7,1536.8,1148.6,1580.7,1655.9,1533.6,1555.0,2150.4,1678.4,1636.9,1556.4,1828.0,1509.3,1841.5,2343.4,1431.5,1638.8,1596.6,1781.3,1525.8,1604.5,1828.8,1605.7,1835.0,1410.4,1492.6,1928.0,1974.0,1847.0,1523.3,2059.6,1628.9,2145.4,1878.8,1760.8,1297.9,1670.3,1301.8,1551.3,2224.6,1683.1,1541.4,1181.6,2188.3,1173.3,1014.2,1674.3,1259.0,1471.8,1466.7,1541.6,1170.9,1497.3,1422.1,1384.1,2032.6,1156.7,1336.9,1579.4,1800.6,1123.9,1202.7,1907.3,1020.2,1601.4,1655.0,1746.7,1634.9,2463.8,2117.8,1469.5,1493.8,1657.8,1807.8,1922.8,1198.3,1204.9,2189.7,1248.6,1629.1,1634.6,1325.5,1246.4,1448.3,1991.0,1174.2,1178.9,1034.2,1276.7,1738.3,1528.0,1674.2,2079.8,1650.5,949.6,2146.6,1873.3,1689.1,1811.0,2173.8,1459.3,1923.9,1526.1,1642.0,2474.9,1346.1,1730.2,1614.9,1756.3,1437.0,1750.7,1589.2,1433.6,1241.1,1131.9,1446.4,1087.3,1366.7,1678.6,2342.9,1757.9,1525.3,2228.3,1722.4,1430.9,1171.7,2165.9,1427.4,1790.5,2354.6,1149.2,1029.2,1862.7,1449.7,1238.3,2402.1,2044.0,1735.7,1867.8,1345.1,1188.3,1975.6,1442.6,1750.6,1771.0,1195.3,2181.3,1462.0,1872.1,1527.2,1832.4,1452.5,1825.5,2074.0,1994.4,1733.5,2032.0,2321.7,1404.6,1775.9,1001.9,1782.2,1507.8,1371.9,1317.1,2101.6,1597.2,1675.2,1308.6,1949.8,1361.5,1241.3,2437.7,2340.7,1592.2,1470.9,1633.7,1966.5,1609.9,1562.2,1740.1,1799.0,1741.9,1762.2,1256.2,2249.2,2167.9,2554.8,1289.9,1270.4,1598.4,1089.5,2180.4,1843.0,2109.0,1907.4,1588.8,1650.7,1335.9,1762.9,1385.3,1677.0,2081.7,1526.1,1389.4,1624.8,1408.2,1214.0,1251.3,1636.3,1809.2,2211.3,1431.2,1321.9,2083.9,1752.1,1538.9,1463.1,1444.8,1675.8,1594.8,1506.1,1459.1,1741.6,2045.9,1802.1,1640.0,1571.5,1716.1,1704.3,1800.4,1839.6,2186.9,1950.9,2301.3,2002.4,1086.7,1202.7,1441.5,1676.1,1202.7,1766.6,1854.2,1412.7,1217.8,1560.4,1538.8,2095.5,1989.6,1969.6,1222.3,1322.0,1783.8,1853.5,2470.8,1477.9,2186.0,1459.2,2361.0,1272.5,1217.2,2028.8,1548.1,1937.0,1421.3,1669.1,1613.1,1662.7,1823.2,1962.7,1586.5,1634.6,1458.1,1432.8,1589.5,2122.9,1730.1,1581.9,1581.0,1849.8,1730.7,1422.9,1282.2,1513.8,1920.1,1712.2,2014.1,1401.1,1787.0,1538.8,1619.3,1235.2,1414.8,2377.0,1552.6,1619.1,1782.5,1385.7,1467.9,1506.9,2329.1,2040.3,1539.7,1608.5,1273.0,1757.3,1477.5,1605.9,1780.5,1946.3,1665.1,2059.2,2034.0,1334.7,2042.9,1539.8,1534.9,1198.9,2040.8,1299.8],"plastic":[577.1,619.3,799.2,700.9,638.6,707.4,603.1,512.3,570.5,726.7,741.6,663.8,521.0,779.6,628.1,489.2,501.5,690.9,833.3,560.1,580.0,559.7,595.3,679.7,763.4,725.7,466.7,664.3,567.8,649.4,424.8,650.2,610.4,624.7,490.2,423.8,667.0,700.4,637.9,703.7,680.2,478.4,782.0,719.4,526.8,797.5,800.0,626.9,468.9,612.1,892.8,393.8,688.0,476.6,980.0,515.0,607.4,692.8,655.8,556.6,607.2,768.1,741.5,551.5,446.5,622.9,577.6,627.2,733.0,591.3,584.1,695.1,708.5,769.9,568.8,605.2,506.9,526.4,898.0,482.3,604.2,475.1,798.5,796.9,528.0,1055.1,472.2,568.1,425.9,792.5,683.7,531.3,658.0,719.8,690.8,501.3,846.4,525.5,521.8,625.5,858.2,685.5,603.7,790.3,640.7,403.0,695.3,682.3,889.7,585.8,572.5,512.3,595.0,608.1,959.1,421.2,436.1,560.3,606.4,661.2,620.0,536.4,410.9,721.1,506.0,554.7,449.2,710.3,542.9,736.1,649.1,511.3,521.8,978.5,686.7,535.7,545.2,718.6,667.6,884.1,538.8,740.2,638.8,437.2,546.2,693.5,593.1,586.8,664.1,649.2,676.5,546.4,659.9,951.7,691.4,689.7,692.5,552.8,735.6,627.3,429.4,637.8,861.0,608.0,483.6,739.5,899.6,667.4,679.2,439.7,455.1,637.1,609.7,518.2,581.7,885.1,793.7,648.7,683.2,630.0,760.8,533.2,536.6,799.9,574.5,580.0,658.9,561.4,443.6,506.3,460.6,867.1,702.7,831.8,688.1,914.3,606.0,544.0,683.6,688.8,528.5,667.4,761.1,719.5,923.5,825.5,437.2,467.4,600.3,786.8,566.0,626.0,569.8,589.7,764.1,722.1,501.2,732.1,510.7,596.4,648.5,660.9,467.1,582.0,814.9,654.4,537.1,649.1,778.8,764.8,752.4,511.6,513.9,749.3,629.3,550.3,551.4,595.2,439.7,846.0,576.4,617.5,558.0,537.7,585.9,646.3,453.8,947.3,583.3,739.3,629.9,552.9,471.6,683.2,660.1,697.2,544.3,636.7,632.7,499.0,513.1,534.8,570.3,441.0,779.4,407.8,529.8,699.9,518.8,545.7,742.1,592.6,870.1,719.1,655.1,877.7,547.6,459.9,581.8,568.2,648.5,587.0,576.7,581.4,484.9,661.1,704.2,833.9,508.1,518.8,705.7,656.9,663.1,447.9,655.2,778.2,598.4,623.5,437.7,832.4,448.9,827.8,562.9,886.0,564.3,527.3,985.6,638.7,783.9,544.3,723.7,667.7,556.6,676.0,613.9,801.1,668.7,630.3,585.5,632.9,561.0,482.3,488.3,584.6,560.2,647.0,464.8,546.6,541.9,813.9,523.0,588.5,597.2,495.5,416.5,818.3,779.9,585.9,660.4,631.4,619.6,803.9,747.9,560.2,591.3,695.0,584.5,625.2,441.5,703.1,685.0,698.6,603.4,959.5,610.1,716.0,775.0,413.3,677.1,591.8,592.3,505.2,495.3,544.9,574.2,652.6,598.0,535.3,596.2,453.7,585.1,745.8,821.3,799.8,701.4,720.0,497.9,619.8,716.3,567.3,610.4,780.1,684.2,796.3,468.3,627.0,485.3,892.2,707.9,917.4,614.7,488.1,778.9,783.3,559.6,652.4,697.8,720.8,563.0,635.0,627.0,510.5,502.9,587.6,568.3,531.6,738.2,729.1,734.2,769.7,636.1,825.7,803.1,576.0,517.2,697.9,475.5,698.6,437.4,745.6,659.3,527.5,850.1,726.6,529.1,596.2,886.3,565.0,670.2,631.2,830.1,642.4,512.7,570.9,407.6,624.5,596.6,864.8,647.9,559.4,626.2,536.1,510.0,679.3,467.6,478.9,747.2,563.0,662.9,795.9,716.1,826.9,782.4,717.7,618.0,534.1,910.5,879.3,631.7,605.9,639.1,539.2,477.5,537.1,617.5,564.7,403.7,748.3,838.2,646.9,922.2,520.3,579.7,526.7,497.7,800.9,687.7,716.8,769.1,640.1,804.0,716.1,469.2,531.7,468.7,539.6,740.3,640.9,814.6,692.2,609.3,574.2,557.5,545.8,884.6,697.4,809.9,611.5,522.0,763.0,586.5,785.9,613.9,486.4,583.0,616.0,857.0,727.4,689.8,727.3,797.3,802.9,705.6,733.9,755.2,828.4,629.7,745.4,659.3,602.6,500.7,914.0,745.9,623.1,697.0,653.9,762.5,350.0,573.6,552.1,590.0,594.1,765.2,726.6,682.0,713.5,533.4,417.5,695.4,839.3,820.4,622.4,775.4,680.7,575.9,482.9,524.4,522.3,727.4,761.6,558.5,489.8,657.1,734.6,679.3,566.6,662.7,723.3,608.0,630.3,761.1,556.4,854.4,509.9,784.7,478.2,469.5,658.3,679.6,635.4,523.9,544.3,845.9,427.7,671.3,829.4,547.3,508.0,846.7,601.9,709.8,545.3,738.5,481.3,1010.4,619.6,539.9,545.4,558.7,699.2,641.0,383.3,428.6,661.8,637.0,606.9,623.4,613.5,543.5,657.8,402.6,649.9,724.4,1034.1,490.2,775.9,557.4,650.6,613.2,713.4,674.6,781.9,412.5,484.1,668.8,771.4,729.0,672.7,488.0,588.8,778.9,818.7,828.5,748.6,588.6,579.3,949.2,797.0,524.9,587.7,890.9,705.3,606.1,612.1,897.8,707.9,641.8,454.3,592.6,553.5,508.3,525.0,547.0,422.6,712.7,498.0,836.7,411.8,743.9,589.1,656.8,619.3,668.6,704.5,663.4,572.5,575.6,636.8,616.2,763.1,724.3,552.7,593.7,661.3,706.9,522.3,707.4,621.5,664.9,607.3,765.7,615.4,508.7,824.3,873.4,706.8,652.3,635.1,643.1,854.7,537.7,587.5,506.2,932.3,595.5,680.4,590.8,789.5,804.5,488.0,813.4,541.0,769.6,518.4,540.0,493.5,538.6,611.0,581.2,543.3,597.6,857.2,759.3,648.9,878.9,587.0,502.0,805.6,675.2,517.3,534.8,579.7,746.7,602.6,393.5,758.8,598.3,613.2,570.1,894.5,529.4,724.3,587.1,639.8,575.5,680.7,578.9,772.8,596.3,752.7,564.0,562.9,747.4,760.5,666.5,831.7,816.1,533.8,476.1,558.9,625.8,497.8,593.3,494.2,479.5,618.8,490.8,620.9,680.4,619.6,702.2,498.8,801.4,462.2,915.5,737.3,531.1,982.0,481.6,427.5,572.8,569.4,893.5,457.5,497.4,854.5,809.6,625.6,701.3,477.7,565.0,626.8,923.7,472.4,614.5,623.2,587.6,795.1,592.0,762.0,503.8,651.3,571.1,583.8,538.1,516.5,545.9,562.1,407.4,453.8,596.7,469.8,650.6,654.4,631.5,486.9,793.3,443.7,472.4,709.8,486.7,579.7,616.7,717.0,465.7,386.1,720.4,614.9,779.0,650.5,688.3,514.3,413.8,460.9,538.4,760.0,482.5,579.5,576.6,827.0,676.6,835.2,616.1,629.9,614.9,1021.3,714.2,466.9,597.7,598.0,895.8,548.3,872.8,827.3,584.0,605.8,574.1,722.0,489.5,658.2,571.4,743.4,509.0,493.9,695.5,650.3,736.5,521.4,636.1,566.3,849.2,599.0,659.7,494.3,837.2,434.6,534.6,740.7,569.0,511.7,509.7,777.2,595.7,758.5,572.7,693.8,593.6,652.6,718.3,420.4,543.9,548.9,628.1,658.8,615.0,693.7,788.1,710.3,606.9,692.6,659.1,616.3,557.3,629.8,598.1,1017.6,608.8,538.6,743.2,822.4,818.0,579.8,676.1,657.7,564.5,534.3,561.4,678.8,624.1,683.7,743.3,566.2,786.1,837.2,610.1,618.5,735.9,649.4,740.2,609.9,648.9,680.0,600.2,644.1,843.0,441.9,545.6,650.9,678.4,641.5,540.7,781.0,752.5,666.1,724.0,784.2,631.3,777.9,750.5,653.8,600.2,646.1,816.4,805.6,732.3,589.4,545.7,845.6,705.0,480.1,556.1,660.8,678.6,603.4,744.6,839.2,481.2,544.5,591.9,962.4,470.4,618.6,693.4,765.4,518.9,838.3,675.2,701.3,867.3,622.8,593.7,492.3,532.1,734.9,778.1,647.2,531.2,530.4,502.9,584.5,988.6,942.5,636.4,629.0,639.2,449.5,709.4,674.0,586.3,622.7,726.9,622.2,558.8,580.1,561.4,564.2,428.2,871.8,750.2,773.2,767.9,707.7,661.8,503.9,847.1,612.4,596.5,852.6,658.2,693.3],"glass":[758.4,764.3,794.5,678.7,737.6,604.9,615.2,679.4,527.3,700.3,765.7,951.6,704.6,852.1,944.5,774.9,881.5,1046.7,738.2,622.4,580.6,537.0,777.1,672.4,606.7,745.7,677.0,632.3,765.4,740.0,742.4,847.0,954.5,491.9,793.6,846.0,848.3,839.5,797.2,598.6,690.8,806.9,732.8,798.3,791.8,460.1,861.0,708.7,725.7,759.9,800.1,768.1,678.2,658.2,813.5,624.4,748.3,748.6,600.4,587.7,825.4,916.6,1148.2,611.7,761.9,746.8,773.3,695.7,699.1,726.7,576.8,876.7,1034.0,727.1,824.7,843.6,531.2,805.4,767.7,566.5,717.5,758.6,646.4,917.2,758.5,893.2,809.5,552.1,566.6,612.2,846.7,704.2,915.3,761.2,809.3,637.1,885.7,968.5,757.7,800.8,724.5,909.7,687.0,756.7,953.6,883.6,550.4,720.5,939.9,811.8,717.8,826.8,505.5,800.2,976.7,648.7,681.4,627.8,698.5,696.9,703.8,481.5,624.0,686.2,705.2,764.8,770.7,922.2,656.9,599.8,493.6,785.9,592.2,861.2,613.2,654.5,949.9,676.4,689.9,702.0,691.2,728.8,534.2,738.8,738.1,597.1,513.2,722.9,718.9,829.5,500.3,866.5,697.3,969.7,852.8,965.3,688.2,815.5,666.7,630.7,591.2,597.8,1038.0,987.6,807.7,882.7,788.8,788.5,657.3,756.0,731.0,774.7,676.4,626.8,793.3,903.6,874.9,523.8,565.0,892.1,859.3,671.5,528.3,628.6,779.9,537.4,833.3,864.7,689.0,713.2,646.6,703.9,642.5,720.5,877.5,1200.7,650.7,530.8,525.5,611.3,651.5,822.2,895.8,710.4,621.3,588.6,697.4,701.0,669.6,646.6,578.6,619.4,662.8,750.6,704.5,820.7,834.3,764.8,778.9,681.7,733.8,500.7,956.7,597.8,860.0,552.2,562.6,835.2,1171.7,666.9,858.4,949.9,758.6,1041.5,858.2,578.4,692.1,793.7,793.7,780.8,689.7,754.9,846.2,610.2,738.0,758.5,630.3,740.4,634.7,621.6,702.1,561.3,779.5,600.8,752.3,652.7,898.4,814.2,964.4,818.5,906.2,717.8,732.5,522.0,756.1,637.5,950.0,709.3,707.6,491.8,776.6,652.9,832.5,634.6,639.8,950.4,721.2,760.2,638.0,842.5,827.9,679.6,814.5,642.8,534.1,854.6,906.7,770.6,880.1,697.0,815.4,830.6,976.7,614.3,623.2,836.1,723.6,661.6,540.6,1006.5,625.1,862.9,701.2,707.6,754.0,742.2,819.0,523.2,712.0,907.7,745.5,776.7,1016.8,850.6,832.3,1079.8,835.6,585.9,664.2,956.1,642.0,534.0,799.0,548.7,564.7,574.1,518.0,638.8,895.6,785.5,655.3,724.3,855.2,747.4,573.7,676.6,717.3,814.6,1017.1,733.5,910.8,721.0,879.1,883.2,645.2,812.7,814.4,851.4,821.2,866.2,759.1,681.3,799.9,732.4,853.4,827.2,884.5,768.5,593.0,862.2,806.1,649.5,671.2,590.4,522.9,605.6,533.3,566.4,539.1,493.6,692.5,735.4,736.0,703.4,687.7,778.9,747.7,749.8,879.9,641.1,733.2,675.4,758.7,907.9,507.3,739.4,772.2,729.4,395.7,1015.4,699.0,568.4,1072.9,658.4,778.8,594.0,675.2,741.1,683.0,801.5,601.2,658.4,797.8,947.9,639.6,829.8,1057.1,653.0,959.3,853.9,899.0,788.7,985.4,516.0,529.9,738.8,603.5,793.4,573.6,730.0,987.0,702.8,662.1,619.9,787.7,690.5,704.6,822.9,669.0,1039.7,815.2,640.9,833.6,545.8,728.0,928.3,671.3,705.0,560.7,643.2,769.8,619.9,579.5,1082.0,565.7,819.8,775.9,614.8,700.3,840.9,907.9,937.8,570.8,603.9,830.5,659.6,648.6,724.5,670.1,812.9,558.5,598.1,448.5,687.3,633.3,664.1,649.2,584.6,832.6,602.0,1110.4,779.4,750.0,661.5,820.0,559.6,763.4,819.3,916.3,722.1,851.2,817.9,668.8,839.7,663.6,796.9,706.3,866.8,846.3,907.5,703.2,696.1,821.8,768.4,777.7,647.0,605.5,718.9,476.1,1011.4,679.2,480.7,798.2,670.6,658.1,544.8,689.5,477.0,536.0,1033.2,694.6,644.0,688.7,939.0,801.2,958.7,702.2,638.9,735.8,914.4,623.6,738.8,863.5,703.7,693.9,607.6,683.0,692.0,767.0,639.4,828.0,1064.0,707.4,684.2,759.7,514.8,668.7,624.3,952.6,782.7,895.0,819.5,862.2,779.6,811.5,631.8,962.2,890.9,904.0,663.2,522.3,529.1,952.0,777.6,803.2,525.2,689.6,659.9,651.0,620.3,1016.3,804.1,939.1,575.9,741.3,556.2,570.5,834.5,812.5,545.2,523.5,730.6,715.8,505.4,781.5,793.5,878.2,487.8,470.9,632.4,761.1,1011.7,673.8,684.2,1179.5,681.9,833.9,992.4,598.2,823.8,685.5,700.6,780.7,999.2,690.8,635.0,1024.6,733.2,672.7,502.5,623.0,689.8,698.2,918.4,634.1,965.4,656.5,918.2,810.8,607.0,653.2,633.6,691.3,698.4,814.7,871.2,692.3,755.8,683.5,503.5,575.1,776.7,794.4,558.7,654.1,822.1,674.9,739.7,858.2,466.1,771.9,677.6,788.0,735.9,845.2,696.8,856.5,654.4,780.1,565.4,630.8,699.2,948.3,696.8,578.4,752.1,643.4,843.5,918.4,689.4,614.4,822.0,764.7,744.1,519.1,601.1,507.4,706.4,1053.2,558.5,681.3,858.1,791.6,630.4,931.9,835.8,733.1,798.5,855.9,884.8,862.4,951.7,687.1,783.7,882.2,851.8,631.5,778.0,884.7,754.7,925.5,677.2,881.2,687.9,696.1,870.4,1054.6,722.9,694.6,884.5,939.2,683.1,775.4,682.2,878.3,616.1,522.2,682.0,819.2,725.5,774.6,780.2,857.7,821.3,728.4,668.2,722.2,763.5,762.9,781.1,672.3,564.4,885.3,696.0,579.3,629.8,912.5,780.6,767.0,972.2,707.8,567.6,747.2,781.1,594.2,528.9,866.8,935.7,582.6,567.5,801.1,696.1,777.6,501.4,978.1,885.1,564.0,651.5,798.2,620.5,693.2,617.6,816.0,854.3,732.3,771.8,719.7,604.0,719.2,896.1,794.3,766.0,983.8,596.8,881.9,680.4,698.9,1130.8,540.2,504.3,570.9,618.2,720.7,689.3,631.0,928.9,749.5,457.4,587.7,730.1,627.1,734.9,824.0,560.7,602.9,499.4,658.9,810.0,664.9,800.8,680.3,873.4,700.8,889.1,740.9,740.3,679.4,606.8,509.6,733.5,766.7,677.4,745.1,771.2,659.0,779.5,730.1,901.8,791.2,1081.5,538.5,562.6,742.1,877.4,529.9,726.0,524.5,843.6,632.5,910.3,579.7,729.0,634.3,763.8,814.4,920.4,868.7,730.0,659.1,565.2,760.1,792.1,709.8,806.3,962.5,994.4,1067.4,731.3,714.3,525.9,676.3,701.0,862.6,1139.2,622.7,1038.0,923.0,695.7,591.0,629.8,697.8,774.5,530.4,722.4,832.6,721.6,790.9,759.9,564.4,740.0,687.7,834.7,840.9,686.5,637.4,475.7,636.9,598.3,933.3,850.2,822.4,521.2,579.1,754.1,552.1,812.1,997.3,1122.2,684.7,762.5,747.1,718.7,553.4,655.2,824.7,573.2,611.3,827.3,579.7,635.8,659.7,865.4,713.4,755.0,665.2,639.6,639.6,729.5,659.0,659.8,925.8,899.9,959.1,745.9,770.8,817.9,944.3,663.7,532.5,631.6,703.2,812.4,837.9,686.9,605.7,889.5,651.1,770.0,734.3,969.0,609.8,650.4,1020.2,550.4,798.2,501.7,607.0,754.9,832.2,899.2,594.8,854.8,564.2,758.6,728.9,784.4,832.0,913.2,737.6,888.0,567.6,550.3,747.8,870.9,1036.8,888.4,1093.4,673.7,968.8,707.5,551.7,836.6,1012.0,767.0,610.7,934.0,778.1,708.2,792.0,869.0,601.1,534.8,761.7,664.6,790.6,723.9,652.7,734.4,659.6,1013.4,572.0,812.3,642.9,765.9,818.1,738.6,841.5,500.3,846.3,846.1,1090.6,506.6,854.2,699.3,651.5,867.1,683.6,991.9,764.1,976.7,750.4,523.8,634.9,670.6,745.5,864.3,602.0,1053.0,800.1,813.5,629.2,1027.7,632.5,546.6,574.0,615.7,632.9,1011.9,730.2,523.5]},"wash":{"cold":[13.2,12.0,6.7,9.1,7.6,7.0,6.7,8.0,8.2,6.3,10.0,5.4,7.2,4.6,5.4,4.8,7.7,6.1,5.5,7.7,4.8,5.7,8.4,8.3,5.2,5.4,7.5,3.6,6.3,4.4,6.1,7.9,5.5,9.0,6.0,7.3,6.8,5.9,7.3,5.1,8.5,5.4,7.0,6.0,8.6,10.8,13.1,7.9,5.5,9.3,4.6,5.3,12.9,6.4,9.7,7.6,4.2,10.5,5.9,5.5,10.9,5.3,5.3,9.5,3.7,10.2,6.8,10.1,6.6,5.0,5.7,7.3,6.6,7.9,5.8,8.5,5.1,5.6,7.7,6.3,5.8,8.9,7.4,4.4,7.8,9.3,8.4,10.3,7.5,5.9,6.6,7.0,8.0,9.9,6.1,7.3,5.5,6.5,9.1,9.0,7.6,6.5,7.8,7.0,5.0,9.5,9.7,7.6,7.0,6.4,3.9,11.3,7.6,7.8,10.6,3.6,4.3,10.5,4.5,7.2,9.4,7.0,5.6,6.2,5.6,6.7,6.0,6.4,7.1,5.1,6.5,6.6,10.3,9.4,6.8,12.4,5.4,7.6,7.0,5.8,8.9,5.2,3.5,9.8,5.0,10.0,5.8,6.6,7.5,6.0,9.1,7.3,5.2,6.4,9.2,9.7,5.9,5.3,12.0,8.4,8.8,6.7,6.1,7.9,7.7,6.6,6.0,7.8,6.3,8.5,5.5,5.2,6.1,6.0,9.4,8.2,6.8,10.8,5.6,6.2,4.6,6.7,6.8,5.3,7.1,6.8,8.6,5.7,5.2,11.9,5.7,8.7,7.1,6.0,8.0,6.0,7.2,9.5,11.5,7.7,10.2,12.2,4.5,7.3,5.4,5.7,8.6,5.6,7.9,9.1,3.0,7.2,4.7,4.1,7.4,7.3,6.2,4.5,13.7,4.6,5.7,6.0,7.6,10.3,9.1,9.4,7.5,5.4,9.2,8.6,6.0,4.7,7.1,8.4,8.7,6.9,5.9,10.5,10.0,9.6,6.1,7.6,11.8,7.9,9.6,8.5,6.1,7.0,4.7,8.4,3.3,8.3,8.0,4.8,7.1,7.4,9.3,7.9,6.6,6.7,10.1,6.0,4.7,7.8,9.4,8.9,6.4,6.8,6.0,9.3,6.9,8.4,7.3,10.4,6.9,3.9,7.1,5.6,13.4,7.6,10.6,12.6,4.7,8.4,7.8,11.2,5.2,5.9,6.1,7.1,7.4,8.1,7.5,4.8,8.3,6.1,10.9,6.6,9.0,8.7,8.1,6.0,8.9,12.5,10.3,4.4,5.1,8.4,8.1,9.0,7.1,10.4,6.3,4.1,6.7,11.9,11.9,3.8,7.3,5.1,2.8,6.1,7.1,4.8,5.4,5.2,8.0,6.2,6.2,2.8,4.6,3.6,7.3,6.8,5.7,7.3,11.1,6.0,7.4,5.0,3.8,4.3,7.0,6.7,4.2,7.2,9.4,5.4,5.3,10.0,7.7,7.4,12.4,9.4,7.3,5.1,6.4,8.7,6.9,5.6,10.9,4.2,5.6,9.5,5.4,8.8,8.0,10.7,10.8,7.6,9.2,8.1,7.6,8.8,5.3,5.3,5.3,6.4,9.7,6.7,6.0,10.0,8.8,14.8,4.3,6.9,9.8,7.6,8.1,10.5,9.7,7.8,7.0,9.4,6.2,5.6,4.2,5.7,6.2,8.7,6.5,10.9,6.3,5.3,9.1,3.9,4.5,7.3,2.8,9.1,4.2,10.3,6.0,8.9,5.9,6.5,8.6,7.4,7.3,14.6,8.9,6.0,10.0,5.1,6.6,12.1,7.9,7.9,6.6,4.6,5.6,11.9,3.7,3.1,8.5,4.6,5.9,7.8,5.1,7.6,6.7,7.2,10.2,8.1,6.5,5.3,8.4,7.0,6.6,4.9,7.4,5.8,5.0,3.5,5.3,8.5,4.6,9.8,9.1,5.7,5.8,7.9,9.5,7.5,5.4,8.8,12.1,6.8,6.0,9.7,8.1,8.5,3.9,6.1,5.4,4.5,6.5,7.2,7.2,7.8,5.5,6.8,8.7,6.5,9.9,3.9,7.9,4.6,5.1,6.6,8.3,6.2,6.8,9.0,9.0,7.0,4.6,3.7,7.2,7.8,3.3,8.3,5.4,7.8,6.2,6.9,6.5,10.9,5.8,9.4,10.0,10.0,8.1,6.2,9.5,9.5,6.5,6.7,5.5,5.6,6.5,7.1,9.9,9.2,8.0,13.3,7.1,10.4,7.7,8.2,5.5,9.3,8.5,10.5,8.3,5.9,5.5,8.6,8.3,3.5,8.9,6.1,7.3,6.5,6.4,6.6,10.4,4.9,8.1,10.5,7.5,4.7,11.4,3.9,8.8,3.0,6.4,8.7,8.9,11.3,7.6,7.7,3.7,7.7,9.1,5.8,6.7,7.3,5.0,11.6,9.4,7.9,6.8,5.2,5.3,8.6,4.8,8.8,3.9,7.9,7.8,6.8,6.6,8.9,3.6,6.4,4.7,6.7,7.6,6.4,7.2,7.0,7.2,7.4,10.5,6.4,10.8,8.3,7.5,6.1,8.8,7.9,8.9,6.8,8.7,8.0,6.7,7.1,10.5,5.7,6.1,8.9,4.3,7.9,4.0,6.8,7.4,6.1,7.4,8.5,7.8,12.7,6.3,6.5,11.3,8.8,12.3,5.4,11.7,8.7,9.9,6.8,11.7,7.2,5.3,3.1,4.4,4.7,3.6,5.2,10.7,6.4,8.3,8.4,2.8,8.4,10.3,6.1,6.1,8.4,5.6,6.3,10.8,9.2,9.0,5.7,7.3,9.0,5.0,10.0,8.3,2.8,6.9,4.8,5.7,5.2,9.9,5.8,7.4,7.8,4.1,6.6,5.4,7.1,6.1,9.5,7.1,6.4,9.2,7.8,10.4,4.4,8.0,8.8,6.2,6.6,5.4,7.2,7.9,10.9,4.6,6.5,4.5,11.8,6.6,6.1,7.0,4.8,6.7,3.9,8.7,13.1,7.0,6.7,10.0,7.3,7.3,9.7,5.4,6.1,10.3,6.3,7.7,9.7,2.8,10.7,6.7,6.4,3.2,8.2,9.1,6.6,4.3,7.6,2.9,4.2,7.2,6.5,5.1,5.0,4.5,5.1,8.1,5.6,3.2,9.7,4.0,8.6,6.3,5.4,8.4,7.1,7.9,12.9,7.0,3.9,7.9,7.6,6.2,3.9,9.4,10.2,11.3,2.4,9.9,4.5,4.6,6.5,12.2,8.0,8.7,12.4,6.8,6.2,3.8,8.2,5.8,6.9,7.0,9.8,5.5,7.3,6.0,5.9,7.3,8.8,9.4,10.4,8.2,9.5,8.2,12.5,8.5,8.7,9.4,9.3,8.6,6.2,9.3,6.4,8.6,11.1,8.0,6.9,5.6,4.8,6.8,4.8,5.8,8.1,7.4,9.0,4.4,7.9,6.9,4.9,8.9,7.0,11.3,6.5,9.4,4.5,4.0,10.2,5.6,7.4,6.4,8.4,10.8,6.2,7.9,4.5,7.1,8.7,6.3,9.6,7.4,5.6,9.6,5.9,9.2,9.5,4.9,11.5,8.0,8.7,6.6,6.8,5.4,10.4,10.1,11.4,4.4,6.7,6.6,4.7,7.2,4.7,11.1,3.3,7.2,9.3,6.9,9.4,10.5,5.7,2.7,10.7,5.0,6.0,4.4,8.5,6.4,12.6,4.1,4.3,6.7,9.0,11.7,6.8,3.2,5.9,3.7,5.6,8.5,5.0,5.3,6.1,7.2,3.7,7.1,5.6,5.2,8.6,9.6,6.5,4.0,8.4,13.1,3.6,4.4,9.1,8.5,10.9,4.1,9.5,6.2,6.4,6.8,7.7,8.3,6.0,4.7,9.7,5.1,4.2,7.4,10.6,11.0,7.7,5.1,4.8,7.9,6.2,7.8,5.4,8.1,4.0,6.3,11.1,6.5,5.1,5.5,7.4,7.9,11.2,9.8,7.0,7.7,14.1,6.2,4.3,5.6,7.7,6.7,8.2,11.6,8.9,7.8,6.9,3.9,8.1,9.5,12.2,6.4,7.4,7.3,7.4,8.3,9.7,5.4,8.1,10.4,4.9,9.3,6.3,8.3,9.1,6.2,8.3,5.9,5.0,8.8,6.2,5.4,3.7,7.6,6.3,6.6,6.3,8.6,8.1,8.3,8.0,5.1,10.7,6.3,5.0,4.6,8.4,9.5,9.2,6.4,7.6,6.6,8.5,7.4,7.8,8.0,3.7,6.5,11.1,6.5,13.5,9.9,6.4,6.5,9.9,5.8,7.6],"hot":[28.1,48.6,24.1,29.6,16.8,18.0,16.0,23.7,15.5,17.4,30.0,15.5,22.1,17.6,14.9,12.6,28.1,23.8,20.1,21.7,11.5,14.1,26.2,25.7,17.9,11.0,17.1,13.0,22.8,22.5,19.3,24.4,15.4,31.3,20.5,16.2,23.9,10.5,17.0,11.8,24.1,15.8,19.0,18.3,19.2,19.5,43.5,38.9,16.2,23.8,17.3,13.1,31.0,26.1,23.8,28.2,8.6,36.4,18.9,11.9,23.7,18.5,16.6,32.5,8.6,30.2,18.8,31.6,23.5,18.7,22.7,26.6,13.8,16.1,14.7,29.6,12.1,27.0,20.0,19.4,21.7,20.3,23.0,13.5,20.2,21.8,23.4,29.4,17.1,25.9,21.4,22.9,19.5,19.7,11.5,22.2,16.7,18.0,31.3,35.2,28.4,13.5,23.2,33.0,11.3,21.5,24.3,29.7,25.2,21.6,13.7,27.0,23.7,33.8,29.0,11.0,13.5,24.3,20.7,30.6,20.3,17.3,15.5,14.3,19.2,16.9,16.2,22.8,25.3,15.9,19.3,20.6,38.1,25.5,18.9,26.8,15.0,35.2,18.2,14.8,18.8,21.6,12.7,33.2,15.9,29.2,29.1,23.7,14.6,19.4,25.0,26.9,22.7,18.7,31.0,18.5,18.1,21.9,29.3,22.5,19.3,19.9,15.4,25.9,19.3,29.1,18.1,26.7,19.2,25.4,12.8,15.2,20.7,20.5,22.6,21.7,27.6,28.9,22.0,18.9,11.4,12.0,22.6,9.0,22.9,22.2,19.8,18.8,17.6,36.6,16.8,35.2,23.5,24.0,20.0,16.2,21.0,17.6,24.5,24.7,28.7,34.5,12.4,22.6,11.4,15.9,23.9,19.4,19.8,25.1,6.8,15.4,17.1,15.3,16.9,13.0,21.9,18.4,27.2,14.2,17.0,19.0,34.9,30.0,19.6,27.5,24.1,22.6,25.9,33.8,17.5,17.0,20.3,25.2,35.2,26.5,17.1,31.4,35.4,20.8,13.0,19.8,40.3,24.1,32.9,26.3,18.0,28.2,18.0,31.2,12.6,19.5,20.6,17.5,35.4,19.1,40.7,20.1,16.5,29.3,28.7,17.2,9.7,30.6,28.2,24.2,19.9,19.8,24.3,32.8,17.2,20.4,25.8,34.2,21.6,10.8,22.3,18.7,40.1,21.3,37.2,30.9,17.3,34.9,26.2,29.0,12.2,19.6,22.6,18.4,26.2,37.6,20.1,11.6,20.1,15.8,32.6,23.5,34.6,24.1,21.7,29.1,16.9,46.8,34.1,15.2,13.8,25.2,26.3,19.2,21.8,39.5,22.8,12.1,19.8,33.9,25.1,11.4,20.1,22.4,9.4,16.6,18.4,22.5,18.1,20.2,29.4,19.0,17.2,12.0,12.2,14.4,24.9,22.4,22.4,34.3,32.8,16.3,27.3,9.1,11.8,17.5,19.2,20.2,9.2,24.2,36.8,16.7,13.3,33.6,20.1,24.9,38.1,37.4,13.7,15.2,20.8,23.3,25.1,19.1,35.8,17.4,16.2,24.8,19.0,16.8,21.8,38.2,35.7,21.4,33.0,25.8,19.1,35.8,21.1,14.9,13.2,32.7,34.6,23.8,18.7,39.5,22.6,54.4,9.4,23.4,38.7,24.4,18.5,30.5,32.0,25.7,18.9,29.1,17.8,16.1,15.7,16.5,16.0,20.9,18.9,27.6,20.6,16.6,31.0,10.8,13.8,23.5,11.3,23.9,10.9,25.0,19.1,30.0,15.6,22.1,27.1,23.6,18.7,40.0,27.7,20.8,32.8,18.1,25.6,37.0,23.7,23.8,21.3,10.7,18.4,44.5,11.6,11.5,33.8,15.6,18.9,22.2,20.4,32.9,18.9,25.4,23.3,20.4,14.8,20.1,20.8,18.5,22.1,13.6,22.7,15.3,15.3,12.1,19.0,34.4,16.1,31.7,41.4,17.4,14.9,15.4,28.1,23.1,14.0,21.5,30.6,15.0,24.1,34.9,22.5,23.5,13.0,17.2,14.8,14.2,18.0,27.7,31.5,27.2,21.1,27.0,26.6,13.9,32.3,11.5,20.6,14.6,12.4,23.5,28.0,23.4,26.9,23.2,42.8,25.7,18.5,11.1,30.4,17.5,9.0,25.2,15.2,17.6,17.7,24.9,15.6,41.6,15.2,26.3,21.9,36.1,16.4,17.7,37.5,22.7,21.1,25.5,16.6,12.1,26.5,24.9,36.7,41.0,21.5,41.0,18.7,24.7,28.4,28.6,19.1,42.8,22.5,40.5,23.5,13.9,16.6,34.5,20.6,13.0,39.1,19.9,18.8,19.9,26.3,11.3,35.4,14.8,37.1,28.9,18.5,15.5,23.7,13.2,19.9,9.8,16.1,25.9,25.8,32.2,22.7,22.2,14.8,32.5,21.4,17.8,17.8,29.7,18.1,37.6,24.6,28.1,14.0,17.6,21.7,22.5,16.3,28.7,10.1,28.1,20.4,26.2,21.6,25.1,9.6,16.2,11.2,34.8,18.0,21.2,26.8,12.3,23.8,19.5,36.4,21.9,22.6,24.6,26.4,15.7,28.4,23.0,27.2,15.0,20.2,17.2,23.4,15.7,26.0,16.0,21.9,28.2,11.0,33.2,10.0,18.1,34.0,15.8,24.2,29.2,19.9,36.0,22.6,14.9,28.0,28.1,38.5,17.3,31.1,25.8,32.9,16.5,26.4,26.1,12.0,7.4,10.6,11.0,12.4,20.7,26.1,19.1,20.7,29.5,7.7,20.4,24.3,10.2,18.5,40.2,20.9,26.0,34.3,22.5,21.2,18.4,26.5,34.5,18.3,32.0,18.3,10.2,24.7,12.5,19.5,19.9,24.9,18.7,20.4,19.6,20.6,20.4,24.5,26.7,21.9,21.0,18.0,25.2,35.9,25.0,25.6,10.1,26.4,24.1,16.8,23.7,13.7,17.5,31.3,27.6,12.2,27.5,16.7,36.3,23.8,26.4,28.2,17.2,19.9,12.4,26.7,42.5,23.5,17.6,45.6,17.4,28.1,22.3,19.5,18.1,23.3,19.1,32.4,41.2,9.5,47.0,23.4,19.1,10.6,20.6,24.3,21.1,13.5,23.0,10.2,11.0,15.5,12.5,15.2,15.4,15.7,20.7,16.3,17.3,9.5,24.4,12.3,28.6,24.6,15.8,24.6,20.7,31.5,35.5,22.9,11.5,28.9,24.9,12.9,16.5,39.5,28.4,36.6,7.6,37.8,13.6,20.4,25.0,37.0,29.0,30.3,29.9,15.8,18.2,11.1,29.0,16.0,21.4,21.3,25.1,14.7,19.9,21.1,11.9,25.9,37.3,25.5,26.5,28.8,14.7,26.0,29.8,20.4,16.9,21.1,39.9,15.2,15.2,30.5,19.2,31.9,25.0,25.4,21.3,18.1,9.9,14.2,12.4,21.3,23.3,33.9,31.5,9.5,21.4,20.0,15.0,38.7,24.8,34.7,18.5,36.9,20.2,15.7,38.0,19.2,17.5,15.8,19.1,31.8,18.0,26.9,14.1,21.0,33.2,14.3,29.2,34.8,14.9,25.0,18.5,26.8,21.2,12.4,35.1,29.3,23.2,20.7,25.1,18.3,36.6,33.0,32.6,16.3,22.2,25.7,15.4,20.5,13.5,26.7,9.9,26.2,21.6,18.5,30.3,32.6,16.5,6.0,30.1,19.9,18.7,15.9,33.8,19.4,34.4,12.1,12.9,28.3,32.5,37.8,20.6,8.5,21.2,9.0,13.2,22.0,23.7,15.2,22.6,23.0,10.3,15.4,15.1,17.6,34.8,34.1,23.8,12.9,20.0,38.3,9.1,11.9,36.1,24.6,35.9,13.1,19.6,11.2,21.6,22.9,21.3,23.9,20.1,12.3,34.6,15.5,14.1,17.8,29.4,38.8,18.9,17.0,20.8,16.5,16.2,27.0,12.7,21.2,15.5,21.8,26.8,17.8,17.0,13.9,23.0,30.0,28.6,29.8,25.5,21.8,30.9,18.9,15.3,22.1,33.2,22.5,21.1,36.6,25.8,22.6,20.7,18.5,23.9,24.0,40.0,24.5,25.3,23.4,25.3,22.9,30.0,10.3,23.7,17.6,17.2,27.7,15.0,28.1,29.8,13.5,22.1,19.9,19.7,33.7,20.9,13.4,9.6,25.0,14.9,19.2,17.5,35.9,22.2,13.5,24.0,14.0,35.8,17.8,19.3,17.0,22.3,28.5,22.4,19.2,27.4,19.1,32.4,18.4,35.4,24.5,9.8,22.8,36.7,23.4,35.0,31.0,19.7,19.4,45.5,18.6,25.8],"dishwasher":[28.3,19.0,28.8,39.4,31.6,43.9,42.8,27.8,54.2,47.1,29.2,10.8,26.5,40.7,18.3,42.7,28.3,25.6,30.9,47.0,18.0,23.5,39.6,29.9,30.3,55.0,24.9,23.3,37.4,30.4,29.3,39.0,52.4,43.6,29.9,34.3,24.8,24.1,40.0,15.5,44.3,29.7,35.5,25.5,46.2,22.9,39.0,46.5,28.0,28.5,47.3,15.4,64.1,17.7,25.7,50.4,29.8,30.0,49.2,17.8,17.2,28.7,39.0,25.1,56.7,26.2,22.5,27.0,24.0,34.5,18.3,21.4,42.2,26.4,48.8,55.5,30.0,41.4,24.5,14.7,36.2,28.3,45.3,46.5,31.5,29.5,18.6,33.3,39.3,20.0,51.3,52.4,21.8,55.6,22.0,43.2,27.4,22.5,26.6,57.8,23.8,33.6,35.7,22.3,23.9,11.5,33.3,38.5,27.1,39.9,27.0,53.4,42.7,43.7,31.0,46.5,52.0,39.9,27.8,39.6,43.6,48.6,49.1,38.8,25.2,30.9,49.7,36.8,42.5,24.9,30.2,58.3,28.9,26.2,40.5,21.7,14.7,15.4,42.5,15.1,35.0,22.3,33.8,25.9,51.6,44.0,39.0,19.1,43.0,33.4,38.2,22.7,32.5,57.3,24.2,25.4,44.7,28.6,20.3,35.0,19.6,39.0,23.2,36.3,46.9,20.6,41.1,40.5,20.0,50.7,40.2,27.0,20.5,28.4,29.5,17.3,29.8,37.4,21.2,43.0,38.8,14.3,21.7,36.6,38.1,44.6,19.6,45.1,25.1,34.4,29.4,62.0,57.9,31.7,27.9,27.6,34.4,27.9,34.2,29.5,41.3,28.5,26.9,42.1,44.3,55.2,24.0,31.0,38.6,12.7,50.8,29.0,20.8,21.4,34.4,30.1,40.1,28.9,23.7,25.6,31.0,61.3,55.4,25.6,22.2,36.6,21.1,42.8,29.4,19.2,42.2,38.7,37.2,16.4,24.1,18.3,39.5,12.5,31.8,16.9,19.4,44.8,43.4,45.8,40.3,33.6,28.1,46.6,51.0,14.7,20.2,45.3,28.4,27.8,28.1,39.3,27.2,24.9,10.6,62.6,40.0,27.6,34.0,18.4,63.1,44.8,27.8,32.4,22.9,27.4,35.1,36.1,22.7,40.2,42.2,28.8,35.9,27.7,43.5,50.9,37.3,51.3,41.8,23.0,25.6,35.0,44.0,17.1,38.2,20.1,19.2,44.1,25.0,18.4,39.1,48.3,28.2,39.4,39.2,35.3,35.5,20.6,45.9,45.0,35.1,45.9,36.8,32.8,21.4,26.1,42.9,17.8,15.2,50.7,41.0,57.3,27.1,21.8,29.3,30.4,38.9,25.5,27.5,27.9,23.6,17.4,48.5,57.7,29.9,62.2,20.1,31.2,18.1,24.4,32.2,40.2,33.2,34.1,30.1,44.6,31.7,20.3,20.2,33.4,34.7,46.6,45.6,29.0,27.9,35.2,21.1,25.0,36.5,45.1,24.8,19.6,24.7,42.8,42.6,34.1,34.5,37.6,48.4,22.1,27.4,33.9,26.7,28.2,47.1,31.9,35.8,37.1,35.4,33.8,41.9,21.7,60.2,29.9,37.2,52.0,14.2,28.5,33.1,41.8,24.5,22.2,23.1,30.3,25.9,47.9,31.9,38.3,27.1,29.8,28.1,57.0,21.0,25.8,24.3,29.7,33.2,36.7,45.5,30.8,40.8,27.8,34.3,28.4,36.6,25.9,27.5,69.4,26.0,38.8,27.8,38.8,28.5,29.0,19.4,49.8,28.9,51.6,35.9,21.0,28.0,22.3,25.2,21.5,27.4,43.2,33.3,32.3,40.8,16.0,16.6,48.4,40.2,20.4,16.0,32.3,26.6,36.3,14.5,26.2,24.0,28.9,51.3,23.2,52.2,32.7,33.8,38.6,43.1,31.3,33.3,12.2,28.9,29.4,21.7,25.7,35.4,42.7,26.6,25.1,37.0,34.0,50.2,50.8,30.9,24.5,16.2,30.8,18.7,27.9,59.0,53.4,17.6,34.0,50.6,28.1,48.6,17.4,25.0,37.4,48.6,16.7,22.4,15.8,55.4,14.9,23.1,33.3,36.5,36.2,33.2,33.6,32.0,35.8,33.8,18.5,46.5,44.9,23.1,45.5,36.7,58.7,32.4,20.9,25.7,34.3,25.7,22.8,31.3,27.2,41.2,41.3,15.6,20.4,22.9,42.7,29.9,30.0,23.7,25.4,35.0,40.0,23.8,21.2,15.7,27.1,28.5,35.7,22.3,34.4,36.0,18.1,26.0,58.6,39.3,28.0,33.8,19.7,32.3,55.6,46.3,24.6,44.6,41.8,41.2,23.9,22.4,27.8,26.7,34.4,21.1,28.6,50.1,22.9,29.5,38.7,19.9,28.8,30.0,24.8,35.7,55.8,52.6,31.4,30.5,53.3,51.4,34.7,38.7,44.0,23.1,33.6,33.2,49.9,33.2,41.9,19.0,44.7,23.8,59.4,47.0,34.7,25.6,32.2,20.4,43.6,28.8,43.5,33.6,29.8,30.2,42.7,33.0,42.9,37.1,44.5,56.8,31.5,24.5,50.2,19.8,25.3,15.8,41.9,33.5,24.9,25.3,17.9,57.4,16.0,59.4,36.9,33.7,36.9,33.6,44.1,27.6,29.1,26.9,27.8,54.2,54.7,40.8,24.9,23.4,54.7,30.3,41.4,37.7,40.4,19.4,35.3,63.7,55.5,19.4,34.3,47.2,62.5,25.5,25.5,28.9,24.6,32.1,37.1,30.3,35.1,55.2,24.4,31.1,32.0,18.8,32.5,40.9,35.7,21.3,23.0,18.0,39.0,41.0,41.6,39.8,46.8,13.6,25.2,35.4,29.9,36.2,19.5,27.2,49.8,13.6,43.9,17.7,30.7,30.1,24.4,28.9,29.1,30.6,34.1,45.9,22.8,36.0,46.8,48.9,34.4,34.9,20.2,42.9,32.1,44.4,29.9,35.8,35.4,18.0,20.2,22.9,64.8,16.9,59.0,32.2,26.1,35.6,60.7,36.2,27.6,38.4,18.7,31.6,34.6,27.8,32.5,23.2,34.8,45.3,24.1,23.6,54.5,10.6,55.7,22.3,33.2,24.5,33.4,32.2,20.7,22.9,51.2,16.5,25.6,18.1,35.8,46.7,42.5,28.0,56.8,20.4,25.8,23.3,55.8,42.7,57.1,29.2,57.6,21.4,16.6,29.9,29.6,29.6,17.1,46.6,25.7,21.2,20.2,34.8,21.0,27.7,41.3,21.1,20.3,27.2,31.1,25.5,36.3,33.1,51.9,19.9,16.2,49.3,37.5,41.0,19.8,24.3,38.4,28.5,17.9,45.0,23.4,44.4,23.1,25.4,27.7,25.1,56.4,26.2,39.8,20.0,24.1,56.2,38.2,21.2,50.6,32.0,32.3,30.4,38.1,15.3,40.3,30.8,19.3,25.0,30.2,31.3,34.9,17.1,44.8,37.5,18.9,16.6,46.7,29.8,19.6,20.4,27.8,43.2,38.0,23.8,42.4,33.7,27.0,27.0,42.7,27.8,41.1,31.5,34.2,26.9,27.5,51.7,27.2,19.7,44.6,32.7,25.3,50.8,37.8,14.0,37.5,18.4,42.2,31.6,58.4,32.7,26.0,38.6,26.4,53.4,25.8,34.4,58.3,21.6,28.8,42.6,27.2,33.0,26.2,31.0,29.2,55.1,29.9,42.8,36.2,32.0,27.8,32.7,17.3,26.2,49.4,23.5,45.9,26.4,48.0,49.2,21.2,42.6,33.6,26.6,20.6,33.8,55.5,32.7,26.0,52.0,28.4,44.5,39.5,20.9,28.8,40.1,44.1,19.9,37.0,23.6,42.3,43.6,14.8,54.1,29.7,36.1,19.2,24.7,32.1,28.5,18.2,26.1,24.8,22.2,17.9,26.3,32.9,15.2,58.8,21.5,31.4,27.5,43.3,30.2,31.0,28.3,39.2,34.0,47.3,44.6,26.4,49.9,24.8,27.0,59.6,36.6,34.3,29.0,27.7,39.2,28.5,14.1,19.2,43.9,26.6,39.1,30.0,34.8,26.1,23.7,41.6,21.9,31.9,33.6,29.2,40.1,27.5,25.7,30.9,35.2,21.8,24.2,30.0,26.2,35.9,38.8,24.6,46.6,42.8,25.6,33.2,32.6,25.3,19.3,18.7,28.8,40.4,44.5,30.0,34.6,16.6,30.5,23.2,30.2,47.8,34.0,79.0,32.6,25.0,37.6,22.0,23.5,26.5,21.3,30.0,22.5,24.2,34.4,31.0,25.5,35.4,27.7,30.5]},"cup":{"paper":[31.6,31.9,30.1,42.7,34.3,36.3,42.0,34.5,43.0,31.8,38.2,40.5,40.4,40.8,39.7,41.3,38.5,39.2,31.3,43.9,45.1,45.8,38.6,32.4,36.7,38.1,34.5,29.2,40.4,32.7,31.7,37.5,32.5,34.8,39.5,41.8,40.9,40.7,42.5,42.0,36.8,39.1,33.7,38.6,44.9,33.0,39.8,35.6,37.8,37.8,35.5,28.8,41.9,33.4,48.2,39.7,32.7,37.1,28.6,32.0,33.7,35.1,31.4,36.0,33.9,42.4,43.7,39.3,41.7,38.6,37.4,29.7,27.6,36.7,43.5,34.7,34.9,40.0,38.2,37.1,42.7,36.1,43.1,35.5,35.0,37.4,43.2,41.2,37.6,40.1,37.1,29.6,31.6,34.8,31.4,33.6,40.8,36.7,32.4,39.0,31.8,36.0,40.1,34.7,32.6,31.0,33.2,40.6,35.5,39.7,36.7,27.6,42.1,28.3,32.2,24.7,37.9,35.2,30.7,36.1,37.9,45.3,34.7,34.2,35.3,43.3,44.6,30.0,33.1,34.5,33.4,36.2,38.1,40.9,32.8,37.6,30.2,31.2,42.0,33.3,46.0,42.4,37.2,36.4,37.9,32.5,36.4,32.8,38.2,31.8,31.7,36.6,33.6,40.6,31.4,38.4,48.2,36.5,37.2,37.2,35.1,35.4,44.6,36.9,32.3,32.8,41.9,38.1,29.1,35.9,50.2,33.4,40.6,46.4,36.6,34.0,34.7,44.8,42.1,27.1,28.5,36.1,38.8,37.5,37.4,34.8,40.8,41.0,37.4,40.0,31.7,35.2,35.7,34.3,39.4,34.9,31.3,42.9,35.2,39.5,35.2,37.2,35.5,39.9,33.5,38.2,39.3,47.1,45.5,42.2,26.7,29.9,33.4,37.6,35.4,42.4,38.2,27.4,35.7,39.7,34.9,39.9,39.0,40.8,32.3,38.5,41.4,32.8,35.5,37.2,35.9,37.3,39.4,40.1,35.7,38.3,35.3,37.7,37.0,38.2,30.5,35.1,39.6,35.4,41.3,40.2,38.6,37.2,28.1,36.0,40.7,34.4,44.9,38.8,40.7,41.7,33.8,39.5,37.4,31.2,39.2,35.7,36.8,40.5,43.9,37.5,32.4,36.3,32.8,40.4,44.5,32.1,29.9,45.7,42.9,34.8,34.8,39.4,41.6,28.5,41.4,46.7,42.8,30.4,31.4,40.5,39.3,38.2,37.9,33.7,35.8,34.2,29.0,31.6,32.6,37.7,40.0,43.1,38.4,41.0,39.7,40.8,44.1,36.0,34.4,46.0,37.1,45.5,48.1,46.4,32.5,38.8,39.1,34.9,45.0,31.9,39.5,36.9,32.4,39.7,36.5,49.1,35.2,36.1,33.8,36.8,40.5,40.1,38.8,39.4,45.4,29.7,38.0,32.9,32.3,37.2,32.8,46.4,40.7,37.1,36.7,36.1,33.9,49.4,36.0,36.4,39.2,37.0,33.0,30.0,34.9,39.2,42.8,41.8,37.0,30.7,35.5,29.8,36.7,34.1,32.3,39.2,39.8,35.5,33.6,34.6,35.1,36.0,41.6,41.3,30.3,39.3,39.9,41.5,41.0,33.3,36.1,34.0,41.2,46.3,37.3,34.0,32.8,32.3,34.7,36.3,40.2,37.0,36.1,32.7,43.3,44.1,35.9,41.1,38.4,35.6,39.5,37.5,33.9,36.5,46.9,37.6,34.0,48.4,37.4,34.9,38.3,36.9,31.6,28.1,35.0,35.5,35.2,31.5,45.2,42.6,31.9,31.6,36.5,39.9,35.1,40.7,42.0,36.6,37.2,35.4,36.3,41.2,36.0,39.8,40.9,34.4,37.3,37.4,41.3,39.1,41.7,31.9,34.3,34.3,34.5,38.5,39.0,44.6,36.4,44.0,35.2,36.1,42.2,39.4,30.8,41.0,40.0,42.3,30.4,33.1,42.4,43.1,38.2,39.9,34.9,33.7,31.4,41.7,29.1,38.7,36.5,47.2,39.9,44.3,35.7,27.7,31.5,40.7,45.9,33.6,43.3,34.8,46.8,38.8,34.7,37.5,37.9,38.0,50.8,50.6,33.3,34.4,35.3,37.1,31.5,40.8,33.2,43.7,29.5,38.1,33.0,36.5,40.1,38.0,34.8,40.7,41.5,38.4,35.4,41.8,40.9,30.9,45.8,34.6,32.5,44.4,34.6,36.1,38.4,39.7,41.6,33.1,34.6,36.4,38.4,40.0,44.6,27.7,32.1,30.2,45.0,39.4,27.7,34.1,37.5,38.8,39.1,35.1,40.2,32.0,32.7,48.7,43.6,34.8,36.1,33.2,39.7,33.7,40.5,38.6,45.8,26.9,33.5,37.3,37.3,28.4,35.8,38.7,41.4,45.9,45.4,44.8,39.3,34.8,34.4,36.4,28.4,36.4,32.2,36.0,37.7,46.4,46.7,42.6,33.1,32.9,37.0,27.7,40.8,35.3,30.6,40.5,49.5,37.0,31.5,37.5,43.4,33.0,35.2,34.0,43.4,36.2,43.1,38.3,40.6,43.6,31.3,31.3,42.1,37.0,44.6,45.0,38.1,37.1,35.2,34.2,36.2,40.0,37.2,37.1,35.9,29.8,43.9,34.8,36.3,36.2,35.4,33.8,31.0,40.5,48.5,46.0,32.1,33.3,38.7,38.7,35.7,33.8,36.2,41.0,28.3,39.9,33.7,45.0,29.8,36.3,41.1,35.5,40.9,39.4,31.6,34.9,40.0,35.4,39.9,40.0,35.0,33.6,42.5,32.0,37.8,41.4,35.3,34.3,44.4,35.3,35.4,38.6,39.5,46.2,30.0,36.4,36.7,43.4,27.8,38.5,29.3,35.7,39.7,35.8,41.7,33.3,35.0,45.8,39.2,36.4,32.7,36.0,34.6,36.6,45.0,43.0,34.1,39.8,39.9,40.3,40.4,41.9,38.2,42.9,30.9,39.8,37.7,29.5,34.0,37.8,37.0,40.9,32.0,46.3,36.7,24.4,42.1,35.7,42.1,38.5,42.4,42.7,39.0,27.3,38.6,37.5,32.5,34.4,29.9,42.2,29.0,40.0,35.4,38.5,30.3,49.7,38.7,34.3,38.5,37.6,35.7,42.5,36.0,35.2,45.4,44.3,36.6,26.6,42.7,39.9,36.8,41.4,37.9,32.9,35.1,33.4,35.4,33.2,38.9,37.5,38.9,31.6,37.2,38.6,40.0,35.2,38.5,35.5,36.6,37.7,34.5,36.2,36.9,31.9,35.2,36.2,43.8,28.9,38.2,36.4,41.3,37.1,40.5,36.7,35.9,38.9,35.7,31.4,29.2,40.3,41.3,39.6,42.4,34.8,45.0,29.9,34.2,36.0,33.9,43.1,30.6,35.3,33.3,38.6,32.5,39.1,37.9,26.8,37.2,32.4,32.6,34.6,33.3,39.0,36.2,36.1,35.2,32.7,39.6,41.6,39.4,30.3,30.8,31.0,41.7,35.5,30.3,37.8,44.1,45.4,43.4,35.2,41.7,39.6,36.0,40.2,40.7,42.0,43.5,36.9,37.5,30.0,43.2,38.1,36.1,38.8,32.7,35.1,47.4,33.1,34.9,36.9,36.9,41.6,38.3,50.0,37.2,30.4,33.9,31.0,32.1,36.7,31.7,33.6,42.6,40.8,33.0,36.5,32.9,32.0,35.2,35.8,39.9,37.2,44.7,30.9,39.4,40.8,29.6,44.1,31.1,37.9,31.7,39.6,28.3,42.4,28.4,46.8,40.3,35.4,42.8,32.9,42.3,28.0,38.5,45.6,35.6,35.0,43.6,29.8,33.0,38.1,44.4,39.5,35.8,39.0,33.0,38.2,34.1,39.6,35.5,39.8,33.5,30.9,36.0,35.1,41.0,40.6,37.0,31.5,46.3,44.3,39.8,41.5,36.5,30.7,41.8,32.4,30.6,43.5,35.3,28.7,35.0,43.1,41.7,49.1,40.4,32.3,37.1,44.3,38.8,38.1,46.9,32.4,30.4,37.2,36.5,37.8,31.9,34.2,31.0,32.0,35.4,40.4,36.1,40.8,38.5,36.6,30.8,37.9,40.2,43.1,32.4,38.3,34.0,31.0,37.0,41.1,41.8,37.4,33.1,31.1,31.8,37.2,34.0,32.9,35.0,39.7,31.4,30.2,39.7,41.9,32.2,36.3,36.4,31.9,31.0,40.6,35.3,45.5,41.5,36.6,42.5,36.5,33.9,34.1,31.3,41.2,34.9,34.4,40.9,36.1,39.0,44.5,36.9,42.2,35.9,38.9,36.9,46.3,37.4,44.5,30.7,28.5,35.5,40.0,37.3,44.6],"plastic":[88.2,71.5,70.9,82.3,78.6,91.5,80.4,79.3,73.2,75.6,100.4,94.4,74.3,127.8,97.5,95.4,97.1,82.3,86.7,67.1,76.8,103.9,93.1,73.8,61.2,85.7,65.3,81.1,81.9,103.1,78.7,85.7,121.3,106.6,84.7,128.7,103.7,95.2,77.8,98.0,128.1,95.0,109.4,98.6,99.6,75.3,118.8,110.5,74.3,88.0,103.5,64.0,107.8,76.6,123.9,92.8,85.7,84.2,106.9,91.4,96.0,111.3,86.7,95.6,100.3,118.6,93.1,75.7,96.7,81.6,97.9,84.1,67.5,88.8,88.8,73.0,80.3,104.2,95.6,112.9,105.5,105.2,109.3,94.2,85.5,98.1,82.0,117.6,60.8,109.8,96.1,61.7,86.6,121.3,93.8,80.8,122.9,130.9,107.2,104.1,116.9,93.7,107.3,122.3,99.7,104.7,111.5,107.9,139.1,96.3,113.5,75.9,88.2,90.4,85.1,77.4,95.6,82.3,89.3,99.3,98.5,110.2,68.4,72.2,78.6,73.1,112.8,83.3,86.8,105.2,89.0,108.4,101.5,92.8,97.0,95.2,89.4,74.3,118.9,108.8,103.2,89.0,89.4,93.9,96.6,106.0,86.0,91.4,105.8,81.6,100.4,90.3,84.6,108.8,88.6,96.0,107.5,105.9,115.7,103.9,97.7,74.5,112.5,114.7,59.0,76.0,108.2,81.2,84.5,72.1,98.1,83.2,94.9,80.2,105.3,100.6,101.2,124.0,75.6,96.6,87.7,63.9,106.1,101.2,82.4,91.1,122.5,89.4,82.0,94.4,108.7,101.2,83.2,85.2,85.3,119.9,65.7,114.4,80.2,103.9,67.2,91.7,148.4,90.2,95.9,91.0,95.2,113.2,93.6,71.9,76.1,105.7,87.8,92.4,105.1,107.6,66.4,83.2,82.6,109.1,101.9,74.6,91.6,74.1,113.6,102.9,92.0,102.8,73.7,88.2,88.7,98.4,69.9,120.7,120.5,84.0,96.3,103.2,99.3,121.4,114.3,82.3,74.8,96.3,107.5,109.7,108.1,79.3,102.5,73.7,93.0,84.7,108.2,92.4,124.1,89.3,78.4,91.5,87.5,101.7,73.8,54.9,95.6,68.0,93.6,81.1,96.3,93.1,87.4,88.3,103.4,94.9,84.0,111.6,118.1,123.3,79.8,112.9,71.3,76.9,116.3,118.3,89.1,81.4,93.4,97.3,111.9,109.3,96.8,102.4,87.7,90.4,96.0,89.1,83.5,76.7,97.6,101.7,112.1,90.1,77.7,122.0,70.4,117.0,98.5,112.8,74.3,92.6,101.5,110.2,70.0,116.3,89.8,104.9,111.5,91.3,104.0,79.3,72.9,78.6,91.8,87.2,73.1,91.4,94.2,82.2,86.9,82.5,102.8,125.2,88.6,82.7,85.6,88.2,94.6,81.3,106.2,87.1,103.5,90.3,89.4,89.5,85.7,99.7,130.6,87.1,90.2,111.9,96.8,92.1,64.0,84.1,105.8,92.6,78.6,85.7,87.6,77.3,90.3,77.9,90.5,85.6,104.5,92.3,91.4,82.3,77.6,108.4,68.0,76.0,100.0,73.8,84.9,99.0,78.9,106.1,95.1,79.4,104.7,109.5,84.7,97.2,81.7,86.5,79.3,104.6,84.8,120.2,91.7,101.9,64.4,121.9,79.2,110.6,100.3,81.1,70.9,111.9,73.1,94.5,81.2,84.2,108.2,73.9,84.3,101.3,69.6,80.9,88.1,96.9,105.7,85.1,97.1,85.8,112.3,109.1,105.7,118.4,91.0,82.3,88.1,86.8,89.4,127.2,117.9,115.4,100.3,102.9,100.9,91.9,75.4,71.4,98.0,94.9,88.1,87.5,81.8,81.8,126.8,89.6,95.8,92.1,81.1,81.4,96.3,84.3,95.9,73.6,71.6,76.7,76.8,131.0,77.5,101.4,125.4,104.6,92.1,102.0,109.2,116.9,87.0,87.4,85.3,81.0,83.3,77.0,103.9,86.7,71.8,97.6,67.7,93.7,90.9,80.7,110.7,123.6,92.5,101.7,69.0,116.4,92.8,94.0,85.9,88.6,139.2,95.1,102.1,101.8,107.9,104.4,105.2,94.1,115.9,90.4,73.9,65.9,81.7,105.3,90.4,70.7,94.0,110.2,67.3,76.7,65.0,101.7,133.2,75.2,79.8,106.9,99.3,104.6,76.3,125.2,80.9,113.1,105.6,67.8,125.8,95.5,86.9,112.1,109.9,89.7,78.8,100.7,120.5,78.8,113.8,75.0,81.4,92.2,89.9,106.5,99.1,85.5,99.4,81.5,95.8,85.9,98.1,82.1,85.0,88.2,95.4,109.9,132.7,91.3,87.4,88.1,82.6,78.3,78.9,91.2,100.3,88.7,117.6,108.8,70.5,94.9,68.4,86.6,91.0,73.9,83.7,87.4,69.0,126.7,109.0,121.4,57.3,81.9,73.7,79.2,100.5,90.6,106.8,128.4,112.2,73.7,92.3,92.0,83.5,61.9,103.8,72.5,81.0,101.7,84.1,85.7,115.7,78.3,88.8,69.7,119.3,87.7,109.8,105.2,78.6,91.7,73.4,80.2,112.4,130.2,102.0,99.6,82.6,67.8,102.2,99.9,118.3,101.3,90.9,76.7,68.7,116.6,111.1,116.6,93.0,77.6,102.1,91.2,71.5,107.9,108.0,116.1,117.1,113.5,103.8,101.4,77.6,100.8,107.3,73.8,117.3,107.4,69.8,105.9,123.0,86.6,90.0,99.7,106.3,85.6,118.5,84.0,74.4,107.3,92.5,69.8,74.8,101.5,96.2,105.6,84.6,84.4,83.5,115.1,80.1,97.8,106.2,104.2,83.4,116.7,98.0,79.2,88.5,82.4,86.7,74.6,98.5,86.1,84.5,83.9,97.1,92.9,93.8,83.4,108.7,117.7,103.1,92.4,93.1,76.9,82.0,122.8,95.3,103.5,82.2,82.5,100.2,86.2,87.9,79.4,82.7,89.9,81.0,94.6,115.1,90.4,87.6,107.6,89.4,118.8,104.9,102.0,96.2,89.1,111.1,75.7,84.3,117.8,106.3,111.1,71.7,99.9,96.1,93.8,79.8,94.6,82.9,83.9,99.0,82.6,109.4,96.7,94.3,80.9,79.9,67.1,68.3,143.5,88.9,104.5,68.0,84.8,87.4,109.6,105.9,86.0,96.1,98.2,91.7,109.5,90.8,135.7,95.9,119.4,89.8,70.3,61.9,94.8,94.0,68.2,95.2,65.8,72.6,81.3,98.3,73.5,97.8,95.2,75.6,57.6,64.5,86.6,101.0,85.3,75.9,83.5,86.5,93.9,101.4,78.8,90.6,94.3,132.2,63.9,105.3,109.3,84.5,82.1,92.3,101.1,75.4,59.6,79.5,102.2,88.3,92.3,76.2,101.9,78.9,100.1,105.9,74.9,97.4,113.5,69.8,68.2,97.2,92.2,101.0,98.2,101.1,90.4,72.8,103.7,100.8,92.2,86.2,101.2,112.3,82.1,111.6,126.9,93.7,77.4,90.7,105.0,94.1,89.6,88.8,87.7,102.3,120.6,67.7,106.7,93.0,79.5,80.3,85.9,90.8,84.7,75.5,111.2,92.5,95.7,125.0,121.8,93.8,101.2,114.6,87.1,105.1,74.9,77.3,98.0,83.1,90.8,61.8,71.2,79.1,84.7,113.1,77.6,123.1,93.4,115.7,98.2,85.9,88.0,89.4,84.6,96.5,70.0,103.7,104.8,66.4,94.4,93.5,98.0,78.0,93.6,100.1,83.7,99.6,97.7,108.1,84.0,98.7,94.8,102.3,126.9,112.5,83.1,108.6,108.6,80.6,91.9,110.1,84.3,91.3,125.7,111.2,105.9,93.6,89.8,101.5,97.1,104.5,93.9,116.9,71.2,110.6,92.9,85.1,106.1,93.7,78.7,85.1,79.0,99.3,81.3,88.7,92.0,100.2,128.6,95.0,74.0,65.9,112.9,102.2,104.2,62.1,90.7,110.5,87.9,106.7,90.6,90.6,61.1,90.9,83.3,112.5,91.4,90.1,97.4,91.9,73.4,103.9,98.1,101.5,76.8,99.3,80.7,94.0,72.1,87.4,95.3,104.9,112.7,81.1,108.9,104.1,90.5,85.7,82.1,120.5,118.5,96.4,111.2,75.7,76.8,78.4,102.2,83.8,86.0,121.2,104.2,113.3,101.6,98.7,78.1,89.7,91.9,95.7,81.8,101.2,107.9,63.1,62.8,116.5,94.1,89.0,108.8,62.6,97.0,103.4,106.3,95.3,108.9,90.0,86.7,106.6,94.7,82.4,112.5,93.7,113.6]}};
+const MASCOT_SRC = "data:image/webp;base64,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"; // 탄소미 그림
 const LABELS = {
   material: { stainless: "스테인리스", plastic: "플라스틱", glass: "유리" },
   wash: { cold: "찬물", hot: "온수", dishwasher: "식기세척기" },
@@ -566,6 +689,11 @@ let recordedUses = 0; // 오늘의 텀블러에 기록한 사용 횟수
 const $ = (id) => document.getElementById(id);
 const fmt = (v) => Math.round(v).toLocaleString("ko-KR");
 
+document.querySelectorAll("img.mascot-img").forEach((img) => { if (MASCOT_SRC) img.src = MASCOT_SRC; });
+const CAPACITY = { 350: "350ml", 500: "500ml", 750: "750ml", 1000: "1L" };
+$("capacity").innerHTML = Object.entries(CAPACITY).map(([value, text]) =>
+  `<input type="radio" name="capacity" id="capacity-${value}" value="${value}" ${value === "500" ? "checked" : ""}><label for="capacity-${value}">${text}</label>`
+).join("");
 for (const [group, options] of Object.entries(LABELS)) {
   $(group).innerHTML = Object.entries(options).map(([value, text]) =>
     `<input type="radio" name="${group}" id="${group}-${value}" value="${value}" ${value === DEFAULTS[group] ? "checked" : ""}><label for="${group}-${value}">${text}</label>`
@@ -757,10 +885,10 @@ function renderWhatIf(x) {
 }
 
 function render() {
+  syncMonths();
   const x = readInputs();
   $("owned-v").textContent = `${x.owned}개`;
   $("perweek-v").textContent = `${x.perWeek}회`;
-  $("months-v").textContent = x.months < 24 ? `${x.months}개월` : `${(x.months / 12).toFixed(1)}년`;
   $("subst-v").textContent = `${Math.round(x.subst * 100)}%`;
   $("washrate-v").textContent = `${Math.round(x.washRate * 100)}%`;
   const r = analyse(x);
@@ -768,8 +896,87 @@ function render() {
   renderChart(x, r);
   renderWhatIf(x);
   renderLifeCarbon();
+  renderDashboard(x, r);
   saveSettings();
-  $("habit-text").textContent = `${LABELS.material[x.material]} · ${LABELS.wash[x.wash]} · ${LABELS.cup[x.cup]} · ${x.owned}개 · 주 ${x.perWeek}회`;
+}
+
+// ---- 구매 시기 ----
+function fillBuyOptions() {
+  const now = new Date();
+  const years = [`<option value="">해</option>`];
+  for (let y = now.getFullYear(); y >= now.getFullYear() - 10; y--) years.push(`<option value="${y}">${y}년</option>`);
+  $("buy-year").innerHTML = years.join("");
+  $("buy-month").innerHTML = [`<option value="">달</option>`, ...Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}월</option>`)].join("");
+}
+
+function purchaseValue() {
+  const y = +$("buy-year").value, m = +$("buy-month").value;
+  return y && m ? { y, m } : null;
+}
+
+// 구매한 달부터 지금까지를 사용 기간으로 쓴다. 이번 달에 샀으면 1개월로 센다.
+function syncMonths() {
+  const buy = purchaseValue(), now = new Date();
+  if (!buy) {
+    $("months-v").textContent = "구매한 해와 달을 골라 주세요.";
+    return;
+  }
+  const diff = (now.getFullYear() - buy.y) * 12 + now.getMonth() + 1 - buy.m;
+  if (diff < 0) {
+    $("months-v").textContent = "아직 오지 않은 달입니다. 다시 골라 주세요.";
+    return;
+  }
+  const months = Math.min(120, Math.max(1, diff));
+  $("months").value = months;
+  $("months-v").textContent = diff >= 120 ? "10년 넘게 쓰고 있어요." : `${monthsText(Math.max(1, diff))}째 쓰고 있어요.`;
+}
+
+function nickname() {
+  return $("nickname").value.trim();
+}
+
+function tumblerText(x) {
+  const cap = document.querySelector("input[name=capacity]:checked")?.value;
+  const buy = purchaseValue();
+  return [`${LABELS.material[x.material]} ${CAPACITY[cap] || ""}`.trim(), `${x.owned}개 보유`, buy ? `${buy.y}년 ${buy.m}월 구매` : "", `주 ${x.perWeek}회 사용`].filter(Boolean).join(" · ");
+}
+
+// ---- 홈 대시보드 ----
+function netAt(x, uses) {
+  const T = DRAWS.tumbler[x.material], W = DRAWS.wash[x.wash], C = DRAWS.cup[x.cup];
+  return median(T.map((t, i) => (uses * (x.subst * C[i] - x.washRate * W[i]) - x.owned * t) / 1000));
+}
+
+function renderDashboard(x, r) {
+  const name = nickname();
+  $("hello").textContent = name ? `${name}님, 오늘도 텀블러 챙기셨나요?` : "오늘도 텀블러 챙기셨나요?";
+  $("my-tumbler").textContent = tumblerText(x);
+  const pct = Number.isFinite(r.mid) && r.mid > 0 ? Math.min(100, r.uses / r.mid * 100) : 0;
+  $("ring").setAttribute("stroke-dasharray", `${(pct / 100 * 314.16).toFixed(1)} 314.16`);
+  $("ring-pct").textContent = Number.isFinite(r.mid) ? `${Math.floor(pct)}%` : "—";
+  $("dash-cups").textContent = `${fmt(r.uses * x.subst)}개`;
+  $("dash-saved").textContent = kgText(Math.max(0, r.uses * medianSavedPerUse(x)));
+  const net = netAt(x, r.uses);
+  $("dash-net").textContent = `${net >= 0 ? "+" : "−"}${kgText(Math.abs(net))}`;
+  $("dash-net").classList.toggle("minus", net < 0);
+  $("dash-leaf").textContent = totalPoints().toLocaleString("ko-KR");
+
+  const counts = dayCounts(), now = new Date(), perUse = medianSavedPerUse(x);
+  const months = [];
+  for (let back = 5; back >= 0; back--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - back, 1);
+    const prefix = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const n = Object.entries(counts).filter(([day]) => day.startsWith(prefix)).reduce((sum, [, c]) => sum + c, 0);
+    months.push({ label: `${d.getMonth() + 1}월`, n, now: back === 0 });
+  }
+  const top = Math.max(1, ...months.map((m) => m.n));
+  $("month-bars").replaceChildren(...months.map((m) => {
+    const row = el("div", `bar-row${m.now ? " now" : ""}`), bar = el("div", "bar"), fill = el("i");
+    fill.style.width = m.n ? `${Math.max(4, m.n / top * 100)}%` : "0";
+    bar.append(fill);
+    row.append(el("span", "", m.label), bar, el("span", "", m.n ? `${m.n}회 · ${kgText(Math.max(0, m.n * perUse))}` : "0회"));
+    return row;
+  }));
 }
 
 // ---- 내부 사진 진단 ----
@@ -1659,43 +1866,34 @@ function armButton(button, label, confirmLabel, action) {
 
 async function pickUsePhoto(file) {
   if (!file) return;
-  const note = $("use-note");
-  note.textContent = "사진을 준비하고 있습니다.";
+  $("use-note").textContent = "사진을 준비하고 있습니다.";
   $("use-cheer").hidden = true;
   try {
     const blob = await prepareImage(file);
-    app.pending = { blob, hash: await fileHash(blob) };
-    if ($("use-preview").src.startsWith("blob:")) URL.revokeObjectURL($("use-preview").src);
-    $("use-preview").src = URL.createObjectURL(blob);
-    $("use-preview").hidden = false;
-    $("use-text").hidden = true;
-    note.textContent = "사진이 준비되었습니다. 기록 버튼을 눌러 주세요.";
+    await recordUse({ blob, hash: await fileHash(blob) });
   } catch {
-    note.textContent = "이 사진은 브라우저에서 열 수 없습니다. HEIC 형식이면 JPG로 바꾸거나 화면을 캡처해서 올려 주세요.";
+    $("use-note").textContent = "이 사진은 브라우저에서 열 수 없습니다. HEIC 형식이면 JPG로 바꾸거나 화면을 캡처해서 올려 주세요.";
   }
 }
 
-async function submitUse() {
+// 오늘 사용을 하나 기록한다. 사진은 있어도 되고 없어도 된다.
+async function recordUse(photo) {
   const note = $("use-note"), cheer = $("use-cheer");
   cheer.hidden = true;
-  if (!app.pending) {
-    note.textContent = "먼저 위 칸을 눌러 사진을 찍거나 선택해 주세요.";
-    return;
-  }
-  if (app.uses.some((u) => u.hash === app.pending.hash)) {
+  if (photo && app.uses.some((u) => u.hash === photo.hash)) {
     note.textContent = "이미 기록한 사진입니다. 오늘 새로 찍은 사진을 올려 주세요.";
     return;
   }
-  const button = $("use-submit");
+  const button = $("quick-record");
   button.disabled = true;
   try {
     const ts = Date.now(), day = dateKey(ts), id = newId();
     const before = totalPoints();
-    const thumb = await makeThumb(app.pending.blob);
+    const thumb = photo ? await makeThumb(photo.blob) : null;
     app.events[id] = day;
     const points = totalPoints() - before;
     const bonus = points > POINTS.first ? POINTS.streakBonus : 0;
-    const item = { id, ts, day, hash: app.pending.hash, points, bonus, thumb };
+    const item = { id, ts, day, hash: photo?.hash || null, points, bonus, thumb };
     try {
       await store.put("uses", item);
     } catch (e) {
@@ -1704,18 +1902,15 @@ async function submitUse() {
     }
     app.uses.unshift(item);
     refreshCounts();
-    await logActivity("use", `오늘의 텀블러 기록 (잎사귀 +${points}${bonus ? `, 연속 보너스 포함` : ""})`, ts);
-    app.pending = null;
-    URL.revokeObjectURL($("use-preview").src);
-    $("use-preview").removeAttribute("src");
-    $("use-preview").hidden = true;
-    $("use-text").hidden = false;
+    await logActivity("use", `텀블러 사용 기록${photo ? "(사진)" : ""} (잎사귀 +${points}${bonus ? ", 연속 보너스 포함" : ""})`, ts);
+    toggleAddMenu(false);
+    calMonthsBack = 0;
     render();
     renderToday();
     const x = readInputs(), r = analyse(x), left = r.mid - r.uses;
     cheer.textContent = points ? `잎사귀 +${points}! ${bonus ? "연속 기록 보너스까지 받았어요." : "잘하셨어요."}` : "기록했어요! 오늘 받을 수 있는 잎사귀는 모두 받았습니다.";
     cheer.hidden = false;
-    note.textContent = !Number.isFinite(r.mid) ? "지금 설정에서는 손익분기점이 없습니다. 홈에서 세척 방식을 바꿔 보세요."
+    note.textContent = !Number.isFinite(r.mid) ? "지금 설정에서는 손익분기점이 없습니다. 마이페이지에서 세척 방식을 바꿔 보세요."
       : left > 0 ? `본전까지 약 ${fmt(left)}회 남았습니다.` : "이미 본전을 넘겼습니다. 더 쓸수록 탄소를 더 줄입니다.";
   } catch {
     note.textContent = "기록을 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.";
@@ -1723,6 +1918,29 @@ async function submitUse() {
     button.disabled = false;
   }
 }
+
+async function deleteUse(item) {
+  await store.remove("uses", item.id);
+  app.uses = app.uses.filter((u) => u.id !== item.id);
+  dropThumb(item.id);
+  delete app.events[item.id];
+  refreshCounts();
+  await logActivity("delete", `텀블러 사용 기록 삭제 (${dateTimeText(item.ts)})`);
+  render();
+  renderToday();
+}
+
+function toggleAddMenu(open) {
+  const menu = $("add-menu"), show = open ?? menu.hidden;
+  menu.hidden = !show;
+  $("cal-add").setAttribute("aria-expanded", String(show));
+  $("cal-add").textContent = show ? "×" : "+";
+  if (show) {
+    const today = dateKey(Date.now());
+    $("undo-record").hidden = !app.uses.some((u) => u.day === today);
+  }
+}
+ // 0이면 이번 달. 자정이 지나 달이 바뀌어도 이번 달을 따라간다
 
 let calMonthsBack = 0; // 0이면 이번 달. 자정이 지나 달이 바뀌어도 이번 달을 따라간다
 
@@ -1749,7 +1967,17 @@ function renderCalendar() {
     const count = counts[key] || 0;
     const cell = el("div", [count && "on", key === today && "now", key > today && "later"].filter(Boolean).join(" "));
     cell.append(el("span", "", String(day)));
-    if (count > 1) cell.append(el("small", "", `${count}회`));
+    if (count) {
+      // 기록한 날은 잎사귀로 표시한다.
+      const leaf = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      leaf.setAttribute("viewBox", "0 0 24 24");
+      leaf.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#leaf");
+      leaf.append(use);
+      cell.append(leaf);
+    }
+    if (count > 1) cell.append(el("small", "", `×${count}`));
     cal.append(cell);
     if (count) {
       recorded.push(`${day}일`);
@@ -1785,11 +2013,9 @@ function renderToday() {
 
   const gallery = $("use-gallery");
   gallery.replaceChildren();
-  $("use-empty").hidden = recordedUses > 0;
-  const withoutPhoto = recordedUses - app.uses.length;
-  $("use-remote").hidden = withoutPhoto <= 0;
-  $("use-remote").textContent = `사진이 이 기기에 없는 기록 ${withoutPhoto}회는 횟수만 더해져 있습니다.`;
-  for (const item of app.uses) {
+  const photos = app.uses.filter((item) => item.thumb);
+  $("use-photos").hidden = photos.length === 0;
+  for (const item of photos) {
     const shot = el("article", "shot");
     const img = el("img");
     img.src = thumbUrl(item);
@@ -1799,16 +2025,7 @@ function renderToday() {
     row.append(el("span", "", `잎사귀 +${item.points || 0}`));
     const del = el("button", "mini");
     del.type = "button";
-    armButton(del, "삭제", "정말 삭제", async () => {
-      await store.remove("uses", item.id);
-      app.uses = app.uses.filter((u) => u.id !== item.id);
-      dropThumb(item.id);
-      delete app.events[item.id];
-      refreshCounts();
-      await logActivity("delete", `오늘의 텀블러 기록 삭제 (${dateTimeText(item.ts)})`);
-      render();
-      renderToday();
-    });
+    armButton(del, "삭제", "정말 삭제", () => deleteUse(item));
     row.append(del);
     shot.append(img, el("span", "", dateTimeText(item.ts)), row);
     if (PUBLIC_SITE) {
@@ -1883,6 +2100,9 @@ function renderHistory() {
 
 // ---- 마이페이지 ----
 function renderMe() {
+  const name = nickname();
+  $("me-name").textContent = name ? `${name}님` : "마이페이지";
+  $("me-tumbler").textContent = tumblerText(readInputs());
   const v = app.visits;
   $("me-last").textContent = v.previous ? dateTimeText(v.previous) : "처음 방문";
   $("me-now").textContent = dateTimeText(app.sessionStart);
@@ -1931,10 +2151,20 @@ async function clearAllRecords() {
 }
 
 // ---- 메뉴 ----
-const VIEWS = ["home", "about", "today", "history", "me"];
+const VIEWS = ["home", "record", "check", "me", "setup", "guide"];
+const OLD_VIEWS = { today: "record", history: "check", about: "me" }; // 예전 주소로 들어와도 맞는 화면을 연다
+const prefs = { onboarded: false };
 
 function showView(name, anchor) {
-  const view = VIEWS.includes(name) ? name : "home";
+  name = OLD_VIEWS[name] || name;
+  let view = VIEWS.includes(name) ? name : "home";
+  if (!prefs.onboarded && view !== "guide") view = "setup"; // 처음에는 설정부터
+  if (prefs.onboarded && view === "setup") view = "me";
+  document.body.classList.toggle("onboarding", view === "setup" || view === "guide");
+  // 설정 양식 하나를 처음 설정 화면과 마이페이지가 함께 쓴다.
+  const slot = view === "setup" ? $("setup-slot") : $("me-slot");
+  if ($("form").parentElement !== slot) slot.append($("form"));
+  if (view === "guide") showSlide(0);
   const previous = document.querySelector(".view:not([hidden])")?.dataset.view;
   document.querySelectorAll(".view").forEach((node) => { node.hidden = node.dataset.view !== view; });
   document.querySelectorAll(".tabs button").forEach((button) => {
@@ -1947,8 +2177,8 @@ function showView(name, anchor) {
     }
   });
   if (view === "home") render(); // 숨겨져 있는 동안 크기를 알 수 없던 그래프를 다시 그린다
-  if (view === "today") renderToday();
-  if (view === "history") renderHistory();
+  if (view === "record") renderToday();
+  if (view === "check") renderHistory();
   if (view === "me") renderMe();
   try {
     if (location.hash.slice(1) !== view) history.replaceState(null, "", `#${view}`);
@@ -1973,17 +2203,52 @@ $("use-photo").addEventListener("change", (e) => {
   pickUsePhoto(e.target.files[0]);
   e.target.value = "";
 });
-$("use-submit").addEventListener("click", submitUse);
+$("quick-record").addEventListener("click", () => recordUse(null));
+$("cal-add").addEventListener("click", () => toggleAddMenu());
+armButton($("undo-record"), "오늘 마지막 기록 지우기", "정말 지우기", async () => {
+  const today = dateKey(Date.now());
+  const last = app.uses.find((u) => u.day === today); // 가장 최근 것이 앞에 있다
+  if (last) await deleteUse(last);
+  toggleAddMenu(false);
+  $("use-cheer").hidden = true;
+  $("use-note").textContent = "오늘 마지막 기록을 지웠습니다.";
+});
+
+// ---- 처음 설정과 사용법 안내 ----
+let slideAt = 0;
+function showSlide(n) {
+  const slides = document.querySelectorAll(".slide");
+  slideAt = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((node, i) => { node.hidden = i !== slideAt; });
+  document.querySelectorAll("#guide-dots span").forEach((dot, i) => dot.classList.toggle("on", i === slideAt));
+  document.querySelectorAll(".nick-name").forEach((node) => { node.textContent = nickname() || "처음 오신 분"; });
+  $("guide-prev").disabled = slideAt === 0;
+  $("guide-next").textContent = slideAt === slides.length - 1 ? "시작하기" : "다음";
+}
+$("guide-prev").addEventListener("click", () => showSlide(slideAt - 1));
+$("guide-next").addEventListener("click", () => {
+  if (slideAt < document.querySelectorAll(".slide").length - 1) return showSlide(slideAt + 1);
+  prefs.onboarded = true; // 안내는 처음 한 번만 자동으로 나온다
+  saveSettings();
+  showView("home");
+});
+$("setup-done").addEventListener("click", () => {
+  const note = $("setup-note");
+  const problem = !nickname() ? ["닉네임을 입력해 주세요.", "nickname"]
+    : !purchaseValue() ? ["텀블러를 구매한 해와 달을 골라 주세요.", "buy-year"]
+    : $("months-v").textContent.startsWith("아직") ? ["구매한 때가 아직 오지 않은 달입니다.", "buy-month"] : null;
+  note.hidden = !problem;
+  if (problem) {
+    note.textContent = problem[0];
+    $(problem[1]).focus();
+    return;
+  }
+  render();
+  showView("guide");
+});
+$("replay-guide").addEventListener("click", () => showView("guide"));
 $("cal-prev").addEventListener("click", () => { calMonthsBack++; renderCalendar(); });
 $("cal-next").addEventListener("click", () => { calMonthsBack--; renderCalendar(); });
-const useDrop = $("use-drop");
-useDrop.addEventListener("dragover", (e) => { e.preventDefault(); useDrop.classList.add("over"); });
-useDrop.addEventListener("dragleave", () => useDrop.classList.remove("over"));
-useDrop.addEventListener("drop", (e) => {
-  e.preventDefault();
-  useDrop.classList.remove("over");
-  pickUsePhoto(e.dataTransfer.files[0]);
-});
 armButton($("clear-all"), "모든 기록 지우기", "정말 모두 지우기", clearAllRecords);
 
 async function renderStorageProtection() {
@@ -2106,8 +2371,11 @@ const SETTINGS_KEY = "tumbler-settings";
 function saveSettings() {
   const x = readInputs();
   try {
+    const buy = purchaseValue();
     localStorage.setItem(SETTINGS_KEY, JSON.stringify({ material: x.material, wash: x.wash, cup: x.cup,
-      owned: $("owned").value, perweek: $("perweek").value, months: $("months").value, subst: $("subst").value, washrate: $("washrate").value }));
+      owned: $("owned").value, perweek: $("perweek").value, months: $("months").value, subst: $("subst").value, washrate: $("washrate").value,
+      nickname: nickname(), buy: buy ? `${buy.y}-${buy.m}` : "", capacity: document.querySelector("input[name=capacity]:checked")?.value || "500",
+      onboarded: prefs.onboarded }));
   } catch {
     // 저장할 수 없어도 계산은 그대로 동작한다.
   }
@@ -2121,6 +2389,23 @@ function loadSettings() {
     return;
   }
   if (!saved) return;
+  prefs.onboarded = saved.onboarded === true;
+  if (typeof saved.nickname === "string") $("nickname").value = saved.nickname.slice(0, 12);
+  const cap = document.getElementById(`capacity-${saved.capacity}`);
+  if (cap) cap.checked = true;
+  const [y, m] = String(saved.buy || "").split("-");
+  if (y && m && [...$("buy-year").options].some((o) => o.value === y)) {
+    $("buy-year").value = y;
+    $("buy-month").value = m;
+  } else if (Number(saved.months) >= 1) {
+    // 예전 버전은 사용 기간만 저장했으므로 그만큼 거슬러 올라간 달을 구매한 때로 채운다.
+    const d = new Date();
+    d.setMonth(d.getMonth() - Math.min(120, Number(saved.months)));
+    if ([...$("buy-year").options].some((o) => o.value === String(d.getFullYear()))) {
+      $("buy-year").value = String(d.getFullYear());
+      $("buy-month").value = String(d.getMonth() + 1);
+    }
+  }
   for (const group of ["material", "wash", "cup"]) {
     const radio = document.getElementById(`${group}-${saved[group]}`);
     if (radio) radio.checked = true;
@@ -2132,20 +2417,19 @@ function loadSettings() {
 }
 
 $("form").addEventListener("input", render);
+$("form").addEventListener("change", render);
 $("form").addEventListener("submit", (e) => e.preventDefault());
 $("chart").addEventListener("pointermove", hoverChart);
 $("chart").addEventListener("pointerdown", hoverChart);
 $("chart").addEventListener("pointerleave", leaveChart);
-// 습관 입력은 휴대폰과 컴퓨터 모두 결과가 먼저 보이도록 접어 두고 눌러서 펼친다.
-function syncHabit() {}
 let chartTimer = null;
 window.addEventListener("resize", () => {
   clearTimeout(chartTimer);
   chartTimer = setTimeout(render, 150);
 });
 
+fillBuyOptions();
 loadSettings();
-syncHabit();
 render();
 initDiagnosis();
 initApp();
