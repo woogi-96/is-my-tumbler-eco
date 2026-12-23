@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/cover-tansomi.png" alt="Is My Tumbler Eco-Friendly? App screens: Tansomi's guide, home dashboard, tumbler log calendar, and tumbler checkup">
+  <img src="assets/cover-en.png" alt="Is My Tumbler Eco-Friendly? App screens: Tansomi's guide, home dashboard, tumbler log calendar, and tumbler checkup">
 </p>
 
-# Is My Tumbler Eco-Friendly? (내 텀블러는 친환경일까?)
+# Is My Tumbler Eco-Friendly?
 
 **How many more times do you need to use your tumbler before it beats disposable cups on carbon?**
 Enter your tumbler and your habits, and this web app works out how many uses are left until you break even. It also logs each day's use as a leaf on a calendar and checks your tumbler's condition from a photo of the inside. The mascot **Tansomi (탄소미)** shows you around the first time you open it.
@@ -224,7 +224,7 @@ This repository holds only the files of the deployed website.
 ├── icon-512.png            # App icon (512×512, also used for Android's round icons)
 ├── vercel.json             # Security headers and cache settings for Vercel
 ├── assets/
-│   ├── cover-tansomi.png   # README cover
+│   ├── cover-en.png        # README cover
 │   └── screens/*.jpg       # README screenshots
 └── README.md
 ```
