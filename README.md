@@ -1,280 +1,281 @@
 <p align="center">
-  <img src="assets/cover-tansomi.png" alt="내 텀블러는 친환경일까? 앱 화면: 탄소미 안내, 홈 대시보드, 텀블러기록 달력, 텀블러 진단">
+  <img src="assets/cover-tansomi.png" alt="Is My Tumbler Eco-Friendly? App screens: Tansomi's guide, home dashboard, tumbler log calendar, and tumbler checkup">
 </p>
 
-# 내 텀블러는 친환경일까?
+# Is My Tumbler Eco-Friendly? (내 텀블러는 친환경일까?)
 
-**텀블러를 몇 번 더 써야 일회용컵보다 탄소를 줄일 수 있을까?**
-내 텀블러와 사용 습관을 넣으면 본전까지 남은 횟수를 계산해 주고, 매일의 사용을 잎사귀로 기록하며, 텀블러 안쪽 사진으로 상태를 진단해 주는 웹앱입니다. 마스코트 **탄소미**가 처음 사용법을 안내합니다.
+**How many more times do you need to use your tumbler before it beats disposable cups on carbon?**
+Enter your tumbler and your habits, and this web app works out how many uses are left until you break even. It also logs each day's use as a leaf on a calendar and checks your tumbler's condition from a photo of the inside. The mascot **Tansomi (탄소미)** shows you around the first time you open it.
 
-- 바로 쓰기: **https://tumbler-carbon-calculator.vercel.app**
-- 휴대폰과 컴퓨터에서 같은 화면으로 열리고, 아이폰·안드로이드 홈 화면에 앱처럼 설치할 수 있습니다.
-- 회원가입과 서버가 없습니다. 입력한 값과 기록, 사진은 **사용하는 기기의 브라우저에만** 저장됩니다.
-
----
-
-## 목차
-
-1. [왜 만들었나요](#왜-만들었나요)
-2. [화면과 기능](#화면과-기능)
-3. [계산 방식](#계산-방식)
-4. [사진 진단 방식](#사진-진단-방식)
-5. [개인정보와 저장 위치](#개인정보와-저장-위치)
-6. [앱으로 설치하기](#앱으로-설치하기)
-7. [저장소 구성](#저장소-구성)
-8. [수정하고 배포하는 방법](#수정하고-배포하는-방법)
-9. [보안 설정](#보안-설정)
-10. [한계와 주의할 점](#한계와-주의할-점)
+- Try it: **https://tumbler-carbon-calculator.vercel.app**
+- It looks the same on phones and computers, and can be installed on an iPhone or Android home screen like an app.
+- There is no sign-up and no server. Your settings, records, and photos are stored **only in the browser on your device**.
+- The app's interface is in Korean. This README gives the Korean labels in parentheses.
 
 ---
 
-## 왜 만들었나요
+## Contents
 
-텀블러는 친환경 상품으로 알려져 있지만, **만들 때는 일회용컵보다 탄소를 훨씬 많이 배출합니다.** 그래서 충분히 오래, 자주 써야 비로소 일회용컵보다 나아집니다. 쓰지 않고 보관만 하는 텀블러가 여러 개 있으면 오히려 탄소가 늘어날 수 있습니다.
-
-이 앱은 "내 텀블러는 몇 번을 써야 본전일까?"를 내 습관에 맞게 계산하고, 매일의 사용을 기록하며 그 지점까지 다가가도록 돕습니다. 텀블러를 더 사는 것보다 **가진 텀블러를 오래 쓰는 것**이 중요하다는 점을 보여 주는 것이 목표입니다.
+1. [Why this exists](#why-this-exists)
+2. [Screens and features](#screens-and-features)
+3. [How the calculation works](#how-the-calculation-works)
+4. [How the photo checkup works](#how-the-photo-checkup-works)
+5. [Privacy and storage](#privacy-and-storage)
+6. [Installing it as an app](#installing-it-as-an-app)
+7. [Repository contents](#repository-contents)
+8. [Making changes and deploying](#making-changes-and-deploying)
+9. [Security settings](#security-settings)
+10. [Limitations](#limitations)
 
 ---
 
-## 화면과 기능
+## Why this exists
 
-### 1. 처음 설정 (처음 한 번)
+Tumblers are known as an eco-friendly choice, but **making one emits far more carbon than making a disposable cup.** A tumbler only comes out ahead once you have used it often enough, for long enough. Owning several that sit unused can even increase your emissions.
 
-처음 열면 나에게 맞게 네 가지를 설정합니다. 나중에 마이페이지에서 언제든 바꿀 수 있습니다.
+This app answers "how many uses until my tumbler breaks even?" for your own habits, and helps you get there by logging each day's use. Its main point is that **using the tumbler you already own for a long time** matters more than buying another one.
 
-| 순서 | 항목 | 내용 |
+---
+
+## Screens and features
+
+### 1. First-time setup (shown once)
+
+The first time you open the app, you set four things. You can change them at any time on My Page.
+
+| Step | Item | Details |
 | --- | --- | --- |
-| 1 | 닉네임 | 화면에서 불러 드릴 이름 (최대 12자, 이 기기에만 저장) |
-| 2 | 가지고 있는 텀블러 | 소재(스테인리스·플라스틱·유리), 보유 개수 |
-| 3 | 내 습관 | 일주일 사용 횟수, 세척 방식(찬물·온수·식기세척기), 텀블러가 없을 때 받았을 컵(종이컵·플라스틱컵), 일회용컵을 실제로 대신한 비율, 사용 후 세척 비율 |
-| 4 | 구매 시기와 용량 | 구매한 해와 달(여기서부터 사용 기간을 자동 계산), 용량(350ml·500ml·750ml·1L) |
+| 1 | Nickname (닉네임) | The name the app calls you (up to 12 characters, stored only on this device) |
+| 2 | Your tumblers (가지고 있는 텀블러) | Material (stainless steel, plastic, or glass) and how many you own |
+| 3 | Your habits (내 습관) | Uses per week, washing method (cold water, hot water, or dishwasher), the cup you would otherwise get (paper or plastic), how often the tumbler really replaces a disposable cup, and how often you wash it after use |
+| 4 | Purchase date and capacity (구매 시기 및 용량) | Year and month of purchase (used to work out how long you have owned it) and capacity (350 ml, 500 ml, 750 ml, or 1 L) |
 
-닉네임이나 구매 시기가 비어 있으면 다음으로 넘어가지 않고 무엇이 빠졌는지 알려 줍니다.
+If the nickname or purchase date is missing, the app tells you what to fill in before you can continue.
 
-### 2. 탄소미의 사용법 안내 (처음 한 번)
+### 2. Tansomi's guide (shown once)
 
-<img src="assets/screens/guide.jpg" alt="탄소미 사용법 안내 화면" width="260" align="right">
+<img src="assets/screens/guide.jpg" alt="Tansomi's guide screen" width="260" align="right">
 
-설정을 마치면 탄소미가 말풍선 다섯 장으로 앱 사용법을 알려 줍니다.
+After setup, Tansomi explains the app in five speech bubbles:
 
-1. 인사와 텀블러 손익분기의 의미
-2. 홈: 본전까지 남은 횟수와 그래프
-3. 텀블러기록: + 버튼으로 기록하면 달력에 잎사귀
-4. 텀블러 진단: 안쪽 사진으로 상태 확인
-5. 마이페이지: 설정 바꾸기와 저장 위치
+1. A greeting, and what breaking even means for a tumbler
+2. Home: uses left until break-even, and the graphs
+3. Tumbler Log: tap + to log a use and add a leaf to the calendar
+4. Tumbler Checkup: check the inside with a photo
+5. My Page: changing settings, and where your data is stored
 
-마지막 장에서 **시작하기**를 누르면 홈으로 이동합니다. 안내는 처음 한 번만 자동으로 나오며, 마이페이지의 **사용법 보기**로 다시 볼 수 있습니다.
+**Start (시작하기)** on the last bubble takes you to Home. The guide appears automatically only once. To see it again, use **View guide (사용법 보기)** on My Page.
 
 <br clear="right">
 
-### 3. 메뉴
+### 3. Menu
 
-화면 아래에 메뉴 네 개가 붙어 있습니다. 휴대폰과 컴퓨터에서 모양과 순서가 같습니다.
+Four tabs stay fixed at the bottom of the screen, in the same order on phones and computers.
 
-#### 홈 — 대시보드
+#### Home (홈): dashboard
 
 <p>
-  <img src="assets/screens/home.jpg" alt="홈 화면: 본전까지 남은 횟수" width="260">
-  <img src="assets/screens/dashboard.jpg" alt="홈 화면: 나의 환경 기여와 월별 기록" width="260">
+  <img src="assets/screens/home.jpg" alt="Home screen: uses left until break-even" width="260">
+  <img src="assets/screens/dashboard.jpg" alt="Home screen: environmental contribution and monthly log" width="260">
 </p>
 
-- **본전까지 남은 횟수**를 큰 숫자로 보여 주고, 도달 확률에 따라 `손익분기 넘김 / 경계선 / 아직 미달` 상태를 표시합니다.
-- 진행 막대에서 지금 사용량(초록), 텀블러기록으로 더한 사용(주황), 본전 지점(텀블러 그림)과 90% 구간(옅은 띠)을 봅니다.
-- **나의 환경 기여**
-  - 본전 달성률 원 그래프
-  - 대신한 일회용컵 개수
-  - 컵 대신 줄인 탄소 (텀블러 생산 배출을 빼기 전)
-  - 지금 탄소 수지 (텀블러 생산 배출까지 뺀 값, 0보다 크면 본전 회수)
-  - 에코 잎사귀
-- **월별 텀블러기록**: 최근 6개월의 기록 횟수와 그만큼 줄인 탄소를 막대로 보여 줍니다.
-- **누적 탄소 수지 그래프**: 사용 횟수에 따라 탄소 수지가 어떻게 바뀌는지 중앙값 선과 90% 구간으로 그립니다. 그래프를 누르거나 마우스를 올리면 그 지점의 값이 나옵니다.
-- **습관을 바꾸면?**: 텀블러 1개만 가졌다면, 세척 방식을 바꾸면, 쓸 때마다 일회용컵을 대신하면, 일주일에 2번 더 쓰면 본전과 걸리는 기간이 어떻게 달라지는지 비교합니다.
+- **Uses left until break-even** is shown as a large number, with a status based on the probability that you have already reached it: past break-even, borderline, or not there yet.
+- The progress bar shows your uses so far (green), uses added from the Tumbler Log (orange), the break-even point (tumbler icon), and the 90% interval (pale band).
+- **My environmental contribution (나의 환경 기여)**
+  - A ring chart of your progress toward break-even
+  - Disposable cups replaced
+  - Carbon saved by replacing cups (before subtracting tumbler production)
+  - Current carbon balance (after subtracting tumbler production; above 0 means you have broken even)
+  - Eco leaves
+- **Monthly tumbler log (월별 텀블러기록)**: bars showing how many uses you logged in each of the last six months, and the carbon they saved.
+- **Cumulative carbon balance chart**: shows how the balance changes with the number of uses, as a median line with a 90% interval. Tap or hover to read the value at any point.
+- **What if I changed my habits? (습관을 바꾸면?)**: compares the break-even point, and the time needed to reach it, if you owned only one tumbler, changed your washing method, replaced a disposable cup every time, or used it twice more per week.
 
-#### 텀블러기록 — 잎사귀 달력
+#### Tumbler Log (텀블러기록): leaf calendar
 
-<img src="assets/screens/record.jpg" alt="텀블러기록 화면: 달력과 + 버튼 메뉴" width="260" align="right">
+<img src="assets/screens/record.jpg" alt="Tumbler Log screen: calendar and the + menu" width="260" align="right">
 
-- 달력 오른쪽 위 **+** 버튼을 누르면 기록 메뉴가 열립니다.
-  - **오늘 기록하기**: 사진 없이 바로 기록
-  - **사진 찍고 기록 / 앨범 사진으로 기록**: 사진과 함께 기록 (같은 사진은 두 번 기록되지 않음)
-  - **오늘 마지막 기록 지우기**: 실수로 누른 기록 취소 (두 번 눌러 확인)
-- 기록한 날에는 달력에 **잎사귀**가 표시되고, 하루에 여러 번이면 `×2`처럼 횟수가 붙습니다.
-- 기록은 **홈 계산에 바로 더해집니다.**
-- 이전·다음 달로 넘겨 볼 수 있고, 아래에서 에코 잎사귀와 단계, 연속 기록 일수를 봅니다.
+- The **+** button at the top right of the calendar opens the logging menu.
+  - **Log today (오늘 기록하기)**: log a use without a photo
+  - **Take a photo and log / Log with a photo from your album**: log a use with a photo (the same photo cannot be logged twice)
+  - **Delete today's last entry (오늘 마지막 기록 지우기)**: undo a mistaken entry (tap twice to confirm)
+- Days with an entry show a **leaf**. If you log more than once in a day, the count appears too, such as `×2`.
+- Entries are **added to the Home calculation right away.**
+- You can move between months. Your eco leaves, level, and logging streak are shown below the calendar.
 
-**에코 잎사귀 규칙**: 하루 첫 기록 +10, 같은 날 추가 기록 +2(하루 3번까지), 7일 연속 기록마다 +20.
-**단계**: 씨앗(0) → 새싹(50) → 어린 나무(150) → 큰 나무(400) → 숲(1000).
-잎사귀는 꾸준한 사용을 돕는 재미 요소이며 현금이나 상품으로 바꿀 수 없습니다.
-
-<br clear="right">
-
-#### 텀블러 진단 — 사진으로 상태 확인
-
-<img src="assets/screens/check.jpg" alt="텀블러 진단 화면" width="260" align="right">
-
-- 카메라로 찍거나 앨범에서 텀블러 **안쪽 사진**을 고른 뒤 **사진 분석**을 누릅니다.
-- 상태(`양호 / 관리 필요 / 교체 권장`), 발견한 문제(녹 또는 진한 착색, 착색, 검은 점, 물때 의심), 관리 방법, 남은 수명 추정, 그리고 남은 수명 안에 본전에 닿을 수 있는지를 알려 줍니다.
-- 결과는 **진단 기록**에 시간순으로 쌓이고, 상태별 횟수를 함께 보여 줍니다. 같은 사진을 다시 분석하면 새로 쌓지 않고 최신 결과로 바꿉니다.
-- 잘 찍는 방법: 세척 후 물기를 빼고, 입구 바로 위에서 바닥과 옆면이 함께 보이게, 손전등으로 안쪽을 비춰 찍습니다.
+**Eco leaf rules**: +10 for the first entry of the day, +2 for each extra entry that day (up to 3), and +20 for every 7 days in a row.
+**Levels**: Seed (0) → Sprout (50) → Young tree (150) → Big tree (400) → Forest (1000).
+Leaves are just for fun and encouragement. They cannot be exchanged for money or goods.
 
 <br clear="right">
 
-#### 마이페이지 — 설정과 내 활동
+#### Tumbler Checkup (텀블러 진단): check the condition from a photo
 
-<img src="assets/screens/me.jpg" alt="마이페이지 화면" width="260" align="right">
+<img src="assets/screens/check.jpg" alt="Tumbler Checkup screen" width="260" align="right">
 
-- 처음 설정한 **닉네임, 텀블러, 습관, 구매 시기와 용량**을 바꿀 수 있습니다. 바꾸면 홈 계산에 바로 반영되고 자동 저장됩니다.
-- 나의 활동: 에코 잎사귀, 단계, 사용 기록, 연속 기록, 사진 진단 횟수, 줄인 탄소(추정), 마지막 접속, 첫 방문, 총 방문
-- 활동 기록(접속·사용·진단·삭제), 앱 소개, 저장 위치 안내, 계산 방식
-- **사용법 보기**: 탄소미 안내 다시 보기
-- **모든 기록 지우기**: 사진·잎사귀·활동 기록을 지웁니다(설정은 남음, 되돌릴 수 없음, 두 번 눌러 확인).
+- Take a photo of the **inside** of your tumbler, or choose one from your album, then tap **Analyze photo (사진 분석)**.
+- The result covers its condition (good, needs care, or replacement recommended), possible problems (rust or heavy staining, staining, black spots, or limescale), how to care for it, an estimate of its remaining life, and whether you can break even within that time.
+- Results are kept in order in the **checkup history (진단 기록)**, with a count for each condition. Analyzing the same photo again updates its result instead of adding a new one.
+- For the best photo, wash and dry the tumbler, shoot from directly above the opening so that both the bottom and sides are visible, and light the inside with a flashlight.
+
+<br clear="right">
+
+#### My Page (마이페이지): settings and activity
+
+<img src="assets/screens/me.jpg" alt="My Page screen" width="260" align="right">
+
+- Change the **nickname, tumbler, habits, purchase date, and capacity** from setup. Changes are saved automatically and update the Home calculation right away.
+- My activity: eco leaves, level, logged uses, streak, photo checkups, estimated carbon saved, last visit, first visit, and total visits
+- Activity history (visits, uses, checkups, and deletions), about the app, where data is stored, and how the calculation works
+- **View guide (사용법 보기)**: replay Tansomi's guide
+- **Delete all records (모든 기록 지우기)**: deletes photos, leaves, and activity history. Settings are kept. This cannot be undone, and you tap twice to confirm.
 
 <br clear="right">
 
 ---
 
-## 계산 방식
+## How the calculation works
 
-### 손익분기 사용 횟수
-
-```
-필요 사용 횟수 = 보유 개수 × 텀블러 1개 생산 배출량
-                ÷ (대체 비율 × 일회용컵 1개 배출량 − 세척 비율 × 1회 세척 배출량)
-```
-
-- **텀블러 생산 배출량**: 소재(스테인리스·플라스틱·유리)에 따라 다릅니다.
-- **일회용컵 배출량**: 종이컵 또는 플라스틱컵.
-- **세척 배출량**: 찬물·온수·식기세척기에 따라 다릅니다.
-- 분모가 0 이하이면(세척으로 내는 탄소가 컵을 대신해 줄인 탄소보다 크면) **손익분기점이 없다**고 표시합니다.
-
-### 불확실성 반영 (몬테카를로)
-
-배출계수와 가정값은 정확히 하나로 정해지지 않으므로, 값마다 범위를 두고 **표본 1,000개**를 뽑아 계산합니다. 화면의 숫자는 표본의 **중앙값**, 옅은 띠는 **90% 구간(5%~95%)**, 도달 확률은 지금 사용 횟수로 본전을 넘긴 표본의 비율입니다.
-
-### 지금까지의 사용 횟수
+### Uses needed to break even
 
 ```
-사용 횟수 = 일주일 사용 횟수 × 구매 후 지난 개월 수 × (365.25 ÷ 12 ÷ 7) + 텀블러기록 횟수
+uses to break even = tumblers owned × production emissions per tumbler
+                     ÷ (replacement rate × emissions per disposable cup − wash rate × emissions per wash)
 ```
 
-구매 후 지난 개월 수는 구매한 해와 달로부터 자동으로 계산합니다(최소 1개월, 최대 120개월).
+- **Production emissions** depend on the material: stainless steel, plastic, or glass.
+- **Disposable cup emissions** are for either a paper or a plastic cup.
+- **Washing emissions** depend on the method: cold water, hot water, or dishwasher.
+- If the denominator is 0 or less, washing emits at least as much carbon as replacing cups saves. The app then reports that there is **no break-even point**.
 
-### 홈의 환경 기여 지표
+### Handling uncertainty (Monte Carlo)
 
-| 지표 | 계산 |
+Emission factors and assumptions are not single exact numbers, so each one is given a range and the calculation runs on **1,000 random samples**. The figures shown are the **median** of those samples, the pale band is the **90% interval (5th to 95th percentile)**, and the probability of having broken even is the share of samples in which your current uses are past the break-even point.
+
+### Uses so far
+
+```
+uses so far = uses per week × months since purchase × (365.25 ÷ 12 ÷ 7) + logged uses
+```
+
+Months since purchase are worked out from the year and month you enter (minimum 1, maximum 120).
+
+### Contribution figures on Home
+
+| Figure | Calculation |
 | --- | --- |
-| 본전 달성률 | 사용 횟수 ÷ 필요 사용 횟수(중앙값), 최대 100% |
-| 대신한 일회용컵 | 사용 횟수 × 대체 비율 |
-| 컵 대신 줄인 탄소 | 사용 횟수 × 1회당 줄인 탄소(대체 비율 × 컵 배출량 − 세척 비율 × 세척 배출량)의 중앙값 |
-| 지금 탄소 수지 | 위 값에서 보유 텀블러의 생산 배출량을 뺀 값의 중앙값 |
+| Progress toward break-even | Uses so far ÷ median uses to break even, capped at 100% |
+| Disposable cups replaced | Uses so far × replacement rate |
+| Carbon saved by replacing cups | Median of uses so far × saving per use, where the saving per use is replacement rate × cup emissions − wash rate × washing emissions |
+| Current carbon balance | Median of the figure above minus the production emissions of the tumblers you own |
 
-### 자료 출처
+### Data sources
 
-배출계수는 한국환경산업기술원 **환경성적표지 평가계수와 인증 현황**을 사용했습니다. 제품 중량, 세척 물 사용량, 세제 계수 등은 가정값이며 측정값이 아닙니다. 결과는 참고용입니다.
-
----
-
-## 사진 진단 방식
-
-공개 사이트의 사진 진단은 **요금이 들지 않는 브라우저 안 분석**입니다. 사진을 서버로 보내지 않고, 기기 안에서 픽셀의 색과 밝기를 측정해 다음을 찾습니다.
-
-- 주황빛 부분(녹 또는 진한 착색 의심), 갈색빛 부분(착색 의심), 주변보다 어두운 작은 점(검은 점 의심), 주변보다 희게 보이는 부분(물때 의심)
-- 찾은 정도에 따라 `가벼움 / 보통 / 심함`으로 나누고, 소재에 맞는 관리 방법과 남은 수명 범위를 제시합니다.
-
-사진은 눈에 보이는 상태만 볼 수 있습니다. **세균, 중금속, 보온 성능은 사진으로 알 수 없고**, 남은 수명은 측정값이 아닌 추정입니다.
+Emission factors come from the Korea Environmental Industry & Technology Institute (KEITI, 한국환경산업기술원): its **evaluation factors for the Environmental Product Declaration (환경성적표지) and its list of certified products**. Product weights, water used for washing, detergent factors, and similar values are assumptions, not measurements. Treat the results as a guide.
 
 ---
 
-## 개인정보와 저장 위치
+## How the photo checkup works
 
-- **서버가 없습니다.** 이 저장소에는 서버 함수(`api/`)가 없고, 페이지는 외부로 데이터를 보내지 않습니다. 보안 헤더로 다른 주소로의 전송도 막아 두었습니다(`connect-src 'self'`).
-- 저장 위치
-  - 설정(닉네임, 텀블러, 습관, 구매 시기, 용량, 안내를 봤는지): 브라우저 `localStorage`
-  - 사용 기록, 사진(작게 줄인 사본), 진단 결과, 활동 기록, 방문 정보: 브라우저 `IndexedDB`
-- 그래서 **다른 기기나 다른 브라우저에서는 기록이 보이지 않고**, 브라우저 데이터를 지우면 함께 사라집니다.
-- 홈 화면에 설치한 앱은 Safari와 저장 공간이 따로라, Safari에 남긴 기록은 앱으로 옮겨지지 않습니다.
-- 여러 사람이 함께 쓰는 기기라면 마이페이지에서 기록을 지워 주세요.
-- 사생활 보호(시크릿) 창에서는 저장이 되지 않아 창을 닫으면 기록이 사라집니다. 이때 화면에 안내가 나옵니다.
+On the public site, the photo checkup is a **free analysis that runs inside your browser**. Photos are never sent to a server. The app measures the color and brightness of pixels on your device and looks for:
+
+- Orange areas (possible rust or heavy staining), brown areas (possible staining), small spots darker than their surroundings (possible black spots), and areas whiter than their surroundings (possible limescale)
+- How much of each it finds, rated mild, moderate, or severe, with care advice for the material and a range for the remaining life
+
+A photo only shows what is visible. **It cannot detect bacteria, heavy metals, or how well the tumbler keeps its temperature**, and the remaining life is an estimate, not a measurement.
 
 ---
 
-## 앱으로 설치하기
+## Privacy and storage
 
-이 사이트는 PWA(설치형 웹앱)입니다. 설치하면 홈 화면의 탄소미 아이콘으로 주소창 없이 열리고, 한 번 연 뒤에는 인터넷이 없어도 열립니다.
-
-- **아이폰·아이패드**: Safari로 사이트를 열고 공유 버튼(□↑) → **홈 화면에 추가**. 공유 버튼이 보이지 않으면 `⋯` 버튼을 먼저 누릅니다.
-- **안드로이드·컴퓨터 Chrome/Edge**: 화면에 나오는 **앱 설치** 버튼을 누르거나, 주소창의 설치 아이콘을 누릅니다.
-
-앱 아이콘이나 화면이 예전 모습이면 앱을 완전히 닫았다가 다시 열어 주세요. 아이콘은 iOS가 저장해 두기 때문에, 바뀐 아이콘을 보려면 홈 화면에서 지우고 다시 추가해야 할 수 있습니다.
+- **There is no server.** This repository has no server functions (`api/`), and the page does not send your data anywhere. A security header also blocks connections to other addresses (`connect-src 'self'`).
+- Where data is stored:
+  - Settings (nickname, tumbler, habits, purchase date, capacity, and whether you have seen the guide): browser `localStorage`
+  - Logged uses, photos (as small copies), checkup results, activity history, and visits: browser `IndexedDB`
+- As a result, **your records do not appear on other devices or in other browsers**, and clearing your browser data deletes them.
+- An app installed on the iPhone home screen has separate storage from Safari, so records made in Safari do not carry over to it.
+- On a shared device, delete your records from My Page when you are done.
+- In a private or incognito window, records are lost when you close it. The app shows a notice when this applies.
 
 ---
 
-## 저장소 구성
+## Installing it as an app
 
-이 저장소는 배포되는 웹사이트 파일만 담고 있습니다.
+This site is a PWA (an installable web app). Once installed, it opens from the Tansomi icon without an address bar, and after the first launch it also opens offline.
+
+- **iPhone and iPad**: open the site in Safari, tap the Share button, then **Add to Home Screen**. If you don't see the Share button, tap `⋯` first.
+- **Android, and Chrome or Edge on a computer**: use the **Install app (앱 설치)** button on the page, or the install icon in the address bar.
+
+If you still see an old version, close the app completely and open it again. iOS keeps its own copy of the icon, so to see a new icon you may need to remove the app from the home screen and add it again.
+
+---
+
+## Repository contents
+
+This repository holds only the files of the deployed website.
 
 ```
 .
-├── index.html              # 앱 전체(화면, 스타일, 계산, 탄소미 그림 포함). 직접 고치지 않고 생성합니다
-├── sw.js                   # 서비스 워커: 오프라인 실행과 캐시. 페이지·아이콘이 바뀌면 버전이 바뀝니다
-├── manifest.webmanifest    # 홈 화면 앱 정보(이름, 색, 아이콘)
-├── apple-touch-icon.png    # 아이폰 홈 화면 아이콘 (180×180)
-├── icon-192.png            # 앱 아이콘 (192×192)
-├── icon-512.png            # 앱 아이콘 (512×512, 안드로이드 둥근 아이콘 겸용)
-├── vercel.json             # Vercel 보안 헤더와 캐시 설정
+├── index.html              # The whole app (screens, styles, calculation, mascot image). Generated, not edited by hand
+├── sw.js                   # Service worker: offline use and caching. Its version changes when the page or icons change
+├── manifest.webmanifest    # Home screen app details (name, colors, icons)
+├── apple-touch-icon.png    # iPhone home screen icon (180×180)
+├── icon-192.png            # App icon (192×192)
+├── icon-512.png            # App icon (512×512, also used for Android's round icons)
+├── vercel.json             # Security headers and cache settings for Vercel
 ├── assets/
-│   ├── cover-tansomi.png   # README 표지
-│   └── screens/*.jpg       # README 화면 사진
+│   ├── cover-tansomi.png   # README cover
+│   └── screens/*.jpg       # README screenshots
 └── README.md
 ```
 
-- 탄소미 그림은 `index.html` 안에 들어 있어 따로 올릴 그림 파일이 없습니다.
-- 글꼴은 Google Fonts의 **Jua**(제목)와 **IBM Plex Sans KR**(본문)을 씁니다.
-- 외부 라이브러리 없이 HTML, CSS, JavaScript만 사용합니다.
+- The Tansomi image is embedded in `index.html`, so there is no separate image file for the app.
+- Fonts are **Jua** (headings) and **IBM Plex Sans KR** (body text) from Google Fonts.
+- The app uses plain HTML, CSS, and JavaScript with no external libraries.
 
 ---
 
-## 수정하고 배포하는 방법
+## Making changes and deploying
 
-`index.html`과 `sw.js`는 원본 프로젝트(로컬의 `tumbler_breakeven` 폴더)에서 생성합니다. 화면을 고칠 때는 이 저장소의 `index.html`을 직접 고치지 말고 원본을 고친 뒤 다시 생성합니다.
+`index.html` and `sw.js` are generated from a source project (the local `tumbler_breakeven` folder, not included here). To change the app, edit the source and generate the files again instead of editing `index.html` in this repository.
 
-| 원본 파일 | 역할 |
+| Source file | Purpose |
 | --- | --- |
-| `web/calculator.template` | 화면, 스타일, 계산, 기록, 진단 코드의 단일 원본 |
-| `web/sw.template` | 서비스 워커 원본 |
-| `web/tansomi.webp` | 탄소미 그림 (`scripts/make_mascot.py`로 원본 그림의 배경을 지워 만듦) |
-| `scripts/make_app_icons.py` | 탄소미로 앱 아이콘 3개를 만듦 |
-| `run_pipeline.py` | 배출계수 표본 1,000개를 계산해 페이지에 넣고 `site/`를 생성 |
-| `tests/` | 계산과 페이지 검사 (`pytest`) |
+| `web/calculator.template` | Single source for the screens, styles, calculation, logging, and checkup code |
+| `web/sw.template` | Source of the service worker |
+| `web/tansomi.webp` | The Tansomi image (`scripts/make_mascot.py` makes it by removing the original's background) |
+| `scripts/make_app_icons.py` | Makes the three app icons from the Tansomi image |
+| `run_pipeline.py` | Computes the 1,000 samples, embeds them in the page, and writes the generated files in `site/` |
+| `tests/` | Checks for the calculation and the page (`pytest`) |
 
 ```bash
-.venv/bin/python run_pipeline.py      # site/index.html, site/sw.js 생성
-.venv/bin/python -m pytest -q         # 검사
+.venv/bin/python run_pipeline.py      # generates site/index.html and site/sw.js
+.venv/bin/python -m pytest -q         # runs the checks
 ```
 
-생성된 파일을 이 저장소에 올리면(`main` 브랜치) **Vercel이 자동으로 배포**합니다. 보통 1분 안에 https://tumbler-carbon-calculator.vercel.app 에 반영됩니다. 환경변수는 필요 없습니다.
+When the generated files are uploaded to the `main` branch, **Vercel deploys them automatically** to https://tumbler-carbon-calculator.vercel.app, usually within a minute. No environment variables are needed.
 
 ---
 
-## 보안 설정
+## Security settings
 
-`vercel.json`에서 모든 페이지에 다음 헤더를 붙입니다.
+`vercel.json` adds these headers to every page.
 
-| 헤더 | 하는 일 |
+| Header | What it does |
 | --- | --- |
-| `Content-Security-Policy` | 이 사이트와 Google Fonts 외의 스크립트·연결을 막고, 다른 사이트 안에 넣지 못하게 함 |
-| `X-Frame-Options: DENY` | 다른 사이트의 틀 안에서 열리지 않게 함 |
-| `X-Content-Type-Options: nosniff` | 파일 형식을 속이는 공격 방지 |
-| `Referrer-Policy` | 다른 사이트로 넘어갈 때 주소 정보를 줄임 |
-| `Permissions-Policy` | 카메라·마이크·위치 등의 권한 사용을 막음(사진은 파일 선택으로만 받음) |
+| `Content-Security-Policy` | Limits scripts and connections to this site, allows styles and fonts from Google Fonts, and stops other sites from embedding the page |
+| `X-Frame-Options: DENY` | Stops the page from opening inside a frame on another site |
+| `X-Content-Type-Options: nosniff` | Stops browsers from guessing file types, which some attacks rely on |
+| `Referrer-Policy` | Limits the address information passed to other sites |
+| `Permissions-Policy` | Turns off direct access to the camera, microphone, location, and more (photos come only through the file picker) |
 
-이 저장소에는 **API 키, 비밀번호, 토큰을 넣지 않습니다.** `.gitignore`가 `.env` 파일을 제외합니다.
+**Never commit API keys, passwords, or tokens to this repository.** `.gitignore` excludes `.env` files.
 
 ---
 
-## 한계와 주의할 점
+## Limitations
 
-- 배출계수와 가정값을 바탕으로 한 **추정치**입니다. 실제 제품의 무게, 세척 습관, 지역 전력 등에 따라 달라질 수 있습니다.
-- 사용 횟수는 입력한 습관으로 추정한 값에 기록을 더한 것이라, 실제 사용과 차이가 날 수 있습니다.
-- 사진 진단은 참고 정보이며 위생 상태를 보증하지 않습니다. 냄새, 녹, 코팅 벗겨짐이 보이면 교체를 고려하세요.
-- 기록은 기기 브라우저에만 있으므로 기기를 바꾸면 옮겨지지 않습니다. Safari는 오래 방문하지 않은 사이트의 저장 내용을 지울 수 있어, 홈 화면에 설치해 쓰는 것을 권합니다.
+- Results are **estimates** based on emission factors and assumptions. Actual values vary with product weight, washing habits, the local power supply, and more.
+- Uses so far are estimated from the habits you enter plus the uses you log, so they may differ from your actual use.
+- The photo checkup is for reference and does not guarantee hygiene. Consider replacing a tumbler that smells, rusts, or has a peeling coating.
+- Records exist only in your browser and do not move to a new device. Safari may delete data for sites you have not visited in a while, so installing the app on your home screen is recommended.
